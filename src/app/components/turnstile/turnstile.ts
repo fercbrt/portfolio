@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   inject,
+  isDevMode,
   output,
   viewChild,
 } from '@angular/core';
@@ -25,9 +26,9 @@ declare const turnstile:
     }
   | undefined;
 
-// Cloudflare's test site key (always passes). Replace it with the real site key
-// from the Turnstile widget in the Cloudflare dashboard before deploying.
-export const TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+// The real site key only works on fercbrt.es; `ng serve` (localhost) uses
+// Cloudflare's test key, which pairs with the test secret in contact-bot's .dev.vars.
+export const TURNSTILE_SITE_KEY = isDevMode() ? '1x00000000000000000000AA' : '0x4AAAAAAGcYenkoTPRfLz_P';
 
 @Component({
   selector: 'app-turnstile',
