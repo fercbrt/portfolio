@@ -2,12 +2,18 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ContactService } from './contact-service';
-import { Contact } from '../../models/contact';
+import { ContactRequest } from '../../models/contact';
 
 describe('ContactService', () => {
   let service: ContactService;
   let httpTesting: HttpTestingController;
-  const contact: Contact = { name: 'Ana', email: 'ana@example.com', message: 'Hello there' };
+  const contact: ContactRequest = {
+    name: 'Ana',
+    email: 'ana@example.com',
+    message: 'Hello there',
+    website: '',
+    turnstileToken: 'test-token',
+  };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -21,7 +27,7 @@ describe('ContactService', () => {
 
   it('should POST the contact and resolve on success', async () => {
     const promise = service.send(contact);
-    const req = httpTesting.expectOne({ method: 'POST' });
+    const req = httpTesting.expectOne({ method: 'POST', url: 'http://localhost:8787/contact' });
     expect(req.request.body).toEqual(contact);
     req.flush({ ok: true });
     await promise;

@@ -1,0 +1,68 @@
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  output,
+  viewChild,
+} from '@angular/core';
+
+// Global defined by https://challenges.cloudflare.com/turnstile/v0/api.js (loaded in index.html).
+declare const turnstile:
+  | {
+      render(
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          callback: (token: string) => void;
+          'expired-callback': () => void;
+          'error-callback': () => void;
+        },
+      ): string;
+      reset(widgetId: string): void;
+      remove(widgetId: string): void;
+    }
+  | undefined;
+
+// Cloudflare's test site key (always passes). Replace it with the real site key
+// from the Turnstile widget in the Cloudflare dashboard before deploying.
+export const TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+
+@Component({
+  selector: 'app-turnstile',
+  template: '<div #container></div>',
+})
+export class Turnstile {
+  /** Emits the token when the challenge is solved, and '' when it expires or fails. */
+  readonly tokenChange = output<string>();
+
+  private readonly container = viewChild.required<ElementRef<HTMLElement>>('container');
+  private widgetId: string | undefined;
+
+  constructor() {
+    // Runs only in the browser, so the widget never touches the DOM during SSR.
+    afterNextRender(() => {
+      if (typeof turnstile === 'undefined') return; // script blocked, or unit tests
+      this.widgetId = turnstile.render(this.container().nativeElement, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: (token) => this.tokenChange.emit(token),
+        'expired-callback': () => this.tokenChange.emit(''),
+        'error-callback': () => this.tokenChange.emit(''),
+      });
+    });
+
+    inject(DestroyRef).onDestroy(() => {
+      if (this.widgetId !== undefined && typeof turnstile !== 'undefined') {
+        turnstile.remove(this.widgetId);
+      }
+    });
+  }
+
+  /** Tokens are single-use: get a new one after every submission. */
+  reset(): void {
+    if (this.widgetId === undefined || typeof turnstile === 'undefined') return;
+    turnstile.reset(this.widgetId);
+    this.tokenChange.emit('');
+  }
+}

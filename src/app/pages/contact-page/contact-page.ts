@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { Contact } from '../../models/contact';
 import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
 import { Section } from '../../components/section/section';
@@ -6,9 +6,10 @@ import { FieldErrors } from '../../components/field-errors/field-errors';
 import { ContactService } from '../../services/contact-service/contact-service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorMessage } from '../../components/error-message/error-message';
+import { Turnstile } from '../../components/turnstile/turnstile';
 
 @Component({
-  imports: [FormField, Section, FormRoot, FieldErrors, ErrorMessage],
+  imports: [FormField, Section, FormRoot, FieldErrors, ErrorMessage, Turnstile],
   selector: 'app-contact-page',
   styleUrl: './contact-page.css',
   templateUrl: './contact-page.html',
@@ -17,11 +18,15 @@ export class ContactPage {
 
   private readonly contactService = inject(ContactService);
 
-  private readonly initialValues: Contact = {
-    name: '', email: '', message: ''
+  // `website` is the honeypot: a hidden field that only bots fill in.
+  private readonly initialValues: Contact & { website: string } = {
+    name: '', email: '', message: '', website: ''
   };
 
-  private readonly contactData = signal<Contact>({ ...this.initialValues});
+  private readonly contactData = signal({ ...this.initialValues });
+
+  private readonly turnstile = viewChild(Turnstile);
+  protected readonly turnstileToken = signal('');
   
   protected readonly submitted = signal(false);
 
@@ -36,20 +41,29 @@ export class ContactPage {
     submission: {
       action: async (f) => {
         this.submitted.set(false);
+        const turnstileToken = this.turnstileToken();
+        if (turnstileToken === '') {
+          return { kind: 'serverError', message: 'Please complete the verification below the form.' };
+        }
         try {
-          await this.contactService.send(f().value());
+          await this.contactService.send({ ...f().value(), turnstileToken });
           this.submitted.set(true);
           f().reset({ ...this.initialValues });
           return;
         } catch (error) {
           const status = error instanceof HttpErrorResponse ? error.status : 0;
-          return { kind: 'serverError', message: this.errorMessage(status) };
+          const code = error instanceof HttpErrorResponse ? error.error?.error : undefined;
+          return { kind: 'serverError', message: this.errorMessage(status, code) };
+        } finally {
+          // Each Turnstile token can be used only once.
+          this.turnstile()?.reset();
         }
       }
     }
   });
 
-  private errorMessage(status: number): string {
+  private errorMessage(status: number, code?: string): string {
+    if (code === 'captcha_failed') return 'The verification failed. Please try again.';
     switch (status) {
       case 400: return 'Some fields are invalid. Please review them.';
       case 429: return 'Too many messages. Please try again later.';

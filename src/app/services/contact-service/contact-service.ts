@@ -1,15 +1,18 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { Contact } from '../../models/contact';
+import { inject, isDevMode, Service } from '@angular/core';
+import { ContactRequest } from '../../models/contact';
 import { firstValueFrom } from 'rxjs';
 
 @Service()
 export class ContactService {
     private readonly http = inject(HttpClient);
 
-    private readonly apiUrl = 'https://contact.example.workers.dev/contact';
+    // `ng serve` talks to `wrangler dev`; production builds to the deployed Worker.
+    private readonly apiUrl = isDevMode()
+        ? 'http://localhost:8787/contact'
+        : 'https://contact.fercbrt.es/contact';
 
-    send(contact: Contact): Promise<void> {
-        return firstValueFrom(this.http.post<void>(this.apiUrl, contact));
+    send(request: ContactRequest): Promise<void> {
+        return firstValueFrom(this.http.post<void>(this.apiUrl, request));
     }
 }
