@@ -1,59 +1,81 @@
 # Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+My personal portfolio, live at **[fercbrt.es](https://fercbrt.es)**.
 
-## Development server
+Built with Angular 22 as a hands-on project to learn modern Angular step by step:
+signals, Signal Forms, `httpResource`, standalone components and zoneless change detection.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
+- **Experience**: list with technology filters and a detail page per role
+  (async route guard waits for the data before matching).
+- **Projects**: my public GitHub repositories, loaded live from the GitHub API
+  with `httpResource`, forks filtered out and server-side sorting.
+- **Contact form**: Signal Forms validation, honeypot field and Cloudflare Turnstile.
+  Messages go to [contact-bot](https://github.com/fercbrt/contact-bot), my own
+  Cloudflare Worker that rate-limits submissions and forwards them to Telegram.
+- **Accessible UI**: semantic headings, live regions for loading and errors,
+  `aria-pressed` toggle chips, visible focus styles and screen-reader-only text.
+- **Resilient data loading**: loading, error and retry states with a shared
+  `ErrorMessage` component.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Angular 22 (standalone components, signals, zoneless) |
+| Forms | Signal Forms (`form()`, `FormRoot`, submission errors) |
+| Data | `HttpClient`, `httpResource` |
+| Styling | Tailwind CSS v4 |
+| Testing | Vitest, `HttpTestingController` |
+| Hosting | Cloudflare Workers (static assets) |
+| Anti-spam | Cloudflare Turnstile + honeypot |
+
+## Project structure
+
+```
+src/app/
+├── components/   Reusable UI: cards, tag list, error message, Turnstile widget…
+├── directives/   ToggleChip (accessible toggle buttons)
+├── guards/       experienceExistsGuard (async canMatch)
+├── models/       Interfaces: Experience, Project, Contact
+├── pages/        Routed pages (lazy loaded)
+└── services/     Experience, Project (GitHub API), Contact (POST to contact-bot)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting started
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requirements: Node.js and npm.
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+In development, the contact form posts to `http://localhost:8787/contact`.
+To try it end to end, run [contact-bot](https://github.com/fercbrt/contact-bot)
+locally with `npx wrangler dev`.
 
-```bash
-ng generate --help
-```
+## Scripts
 
-## Building
+| Command | Description |
+|---|---|
+| `npm start` | Development server |
+| `npm run build` | Production build in `dist/portfolio/browser` |
+| `npm test` | Unit tests with Vitest (no real network calls) |
+| `npm run deploy` | Build and deploy to Cloudflare Workers |
 
-To build the project run:
+## Roadmap
 
-```bash
-ng build
-```
+- [x] Layout, data services, lists and state with signals
+- [x] Routing with lazy loading and guards
+- [x] Contact form with Signal Forms
+- [x] External data with `HttpClient` and `httpResource`
+- [x] Deploy on Cloudflare Workers
+- [ ] Polish: light/dark theme, `@defer`, accessibility review
+- [ ] Prerendering and CI with GitHub Actions
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Related
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [contact-bot](https://github.com/fercbrt/contact-bot): backend for the contact form
+  (Cloudflare Worker + D1 + Telegram bot).
