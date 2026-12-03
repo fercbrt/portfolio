@@ -24,5 +24,5 @@ describe('ThemeService', () => {
     service.setTheme('system');
     TestBed.tick();
     expect(html.getAttribute('data-theme')).toBeNull();
-});
+  });
 });

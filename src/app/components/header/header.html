@@ -1,11 +1,25 @@
 <header class="py-8">
-    <h1 class="text-3xl font-bold">
-        {{ name() }}
-    </h1>
-    <p>
-        {{ role() }}
-    </p>
-    <nav class="flex gap-4 mt-4">
+    <div class="flex items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-bold">
+                {{ name() }}
+            </h1>
+            <p>
+                {{ role() }}
+            </p>
+        </div>
+        <button type="button"
+            class="button-base bg-surface border-border hover:bg-surface-muted shrink-0"
+            [attr.aria-label]="'Theme: ' + theme() + '. Switch to ' + nextTheme()"
+            (click)="toggleTheme()">
+            @switch (theme()) {
+                @case ('system') { <app-computer-desktop-icon /> }
+                @case ('light') { <app-sun-icon /> }
+                @case ('dark') { <app-moon-icon /> }
+            }
+        </button>
+    </div>
+    <nav class="flex flex-wrap gap-4 mt-4">
         <a class="menu-link" routerLink="/" routerLinkActive="font-bold" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Home</a>
         <a class="menu-link" routerLink="/experience" routerLinkActive="font-bold" ariaCurrentWhenActive="page">Experience</a>
         <a class="menu-link" routerLink="/projects" routerLinkActive="font-bold" ariaCurrentWhenActive="page">Projects</a>
