@@ -2,16 +2,45 @@
 
 @import 'tailwindcss';
 
+@theme {
+    /* Text */
+    --color-fg: var(--color-gray-900);
+    --color-body: var(--color-gray-700);
+    --color-muted: var(--color-gray-600);
+    --color-subtle: var(--color-gray-500);
+
+    /* Surfaces */
+    --color-surface: var(--color-white);
+    --color-surface-muted: var(--color-gray-100);
+    --color-border: var(--color-gray-300);
+
+    /* Primary */
+    --color-primary: var(--color-gray-900);
+    --color-primary-hover: var(--color-gray-700);
+    --color-on-primary: var(--color-white);
+
+    /* Links */
+    --color-accent: var(--color-blue-700);
+    --color-accent-strong: var(--color-blue-900);
+
+    /* Focus */
+    --color-ring: var(--color-gray-900);
+
+    /* States */
+    --color-danger: var(--color-red-600);
+    --color-danger-strong: var(--color-red-700);
+}
+
 @utility focus-ring {
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
 }
 
 @utility link {
-    @apply text-blue-700 hover:text-blue-900 focus-visible:text-blue-900 rounded-sm transition-colors focus-ring;
+    @apply text-accent hover:text-accent-strong focus-visible:text-accent-strong rounded-sm transition-colors focus-ring;
 }
 
 @utility menu-link {
-    @apply text-gray-600 hover:text-gray-900 hover:underline underline-offset-4 transition-colors focus-ring rounded-sm;
+    @apply text-muted hover:text-fg hover:underline underline-offset-4 transition-colors focus-ring rounded-sm;
 }
 
 @utility button-base {

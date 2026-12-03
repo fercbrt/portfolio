@@ -1,35 +1,35 @@
 <app-section heading="Contact">
     <form [formRoot]="contactForm" class="space-y-5 max-w-xl" >
         <div class="space-y-2">
-            <label for="name" class="block text-sm font-medium text-gray-700">
+            <label for="name" class="block text-sm font-medium text-body">
                 Name
             </label>
             <input id="name" type="text"
                 autocomplete="name"
                 [formField]="contactForm.name"
-                class="block w-full border border-gray-300 rounded-md px-3 py-2 bg-white text-gray-900 focus:outline-2 focus:outline-offset-0 focus:outline-gray-900 transition-colors aria-invalid:border-red-600 aria-invalid:focus:outline-red-600" 
+                class="block w-full border border-border rounded-md px-3 py-2 bg-surface text-fg focus:outline-2 focus:outline-offset-0 focus:outline-ring transition-colors aria-invalid:border-danger aria-invalid:focus:outline-danger" 
                 [aria-invalid]="contactForm.name().touched() && contactForm.name().invalid()"
                 aria-describedby="name-errors" />
             <app-field-errors [field]="contactForm.name" errorsId="name-errors" />
         </div>
         <div class="space-y-2">
-            <label for="email" class="block text-sm font-medium text-gray-700">
+            <label for="email" class="block text-sm font-medium text-body">
                 Email
             </label>
             <input id="email" type="email" 
                 autocomplete="email"
                 [formField]="contactForm.email" 
-                class="block w-full border border-gray-300 rounded-md px-3 py-2 bg-white text-gray-900 focus:outline-2 focus:outline-offset-0 focus:outline-gray-900 transition-colors aria-invalid:border-red-600 aria-invalid:focus:outline-red-600 "
+                class="block w-full border border-border rounded-md px-3 py-2 bg-surface text-fg focus:outline-2 focus:outline-offset-0 focus:outline-ring transition-colors aria-invalid:border-danger aria-invalid:focus:outline-danger "
                 [aria-invalid]="contactForm.email().touched() && contactForm.email().invalid()"
                 aria-describedby="email-errors" />
             <app-field-errors [field]="contactForm.email" errorsId="email-errors" />
         </div>
         <div class="space-y-2">
-            <label for="message" class="block text-sm font-medium text-gray-700">
+            <label for="message" class="block text-sm font-medium text-body">
                 Message
             </label>
             <textarea id="message" [formField]="contactForm.message"
-            class="block w-full border border-gray-300 rounded-md px-3 py-2 bg-white text-gray-900 focus:outline-2 focus:outline-offset-0 focus:outline-gray-900 transition-colors resize-y aria-invalid:border-red-600 aria-invalid:focus:outline-red-600"
+            class="block w-full border border-border rounded-md px-3 py-2 bg-surface text-fg focus:outline-2 focus:outline-offset-0 focus:outline-ring transition-colors resize-y aria-invalid:border-danger aria-invalid:focus:outline-danger"
             [aria-invalid]="contactForm.message().touched() && contactForm.message().invalid()"
             rows="5" aria-describedby="message-errors" ></textarea>
             <app-field-errors [field]="contactForm.message" errorsId="message-errors" />
@@ -43,7 +43,7 @@
         <button type="submit"
             [disabled]="contactForm().submitting()"
             class="button-base
-                bg-gray-900 text-white border-gray-900 enabled:hover:bg-gray-100 enabled:hover:text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed">
+                bg-primary text-on-primary border-primary enabled:hover:bg-surface-muted enabled:hover:text-fg disabled:opacity-50 disabled:cursor-not-allowed">
             @if (contactForm().submitting()) {
                 Sending...
             } @else {

@@ -5,7 +5,7 @@
     </a>
 </h3>
 @if (project().description) {
-    <p class="text-sm text-gray-600">
+    <p class="text-sm text-muted">
         {{project().description}}
     </p>
 }
@@ -17,7 +17,7 @@
         </a>
     </p>
 }
-<div class="flex flex-wrap gap-x-4 text-xs text-gray-500 mt-2">
+<div class="flex flex-wrap gap-x-4 text-xs text-subtle mt-2">
     @if (project().language) {
         <span>Language: {{ project().language }}</span>
     }
