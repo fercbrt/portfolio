@@ -7,7 +7,7 @@
             <input id="name" type="text"
                 autocomplete="name"
                 [formField]="contactForm.name"
-                class="block w-full border border-border rounded-md px-3 py-2 bg-surface text-fg focus:outline-2 focus:outline-offset-0 focus:outline-ring transition-colors aria-invalid:border-danger aria-invalid:focus:outline-danger" 
+                class="input-base"
                 [aria-invalid]="contactForm.name().touched() && contactForm.name().invalid()"
                 aria-describedby="name-errors" />
             <app-field-errors [field]="contactForm.name" errorsId="name-errors" />
@@ -19,7 +19,7 @@
             <input id="email" type="email" 
                 autocomplete="email"
                 [formField]="contactForm.email" 
-                class="block w-full border border-border rounded-md px-3 py-2 bg-surface text-fg focus:outline-2 focus:outline-offset-0 focus:outline-ring transition-colors aria-invalid:border-danger aria-invalid:focus:outline-danger "
+                class="input-base"
                 [aria-invalid]="contactForm.email().touched() && contactForm.email().invalid()"
                 aria-describedby="email-errors" />
             <app-field-errors [field]="contactForm.email" errorsId="email-errors" />
@@ -29,7 +29,7 @@
                 Message
             </label>
             <textarea id="message" [formField]="contactForm.message"
-            class="block w-full border border-border rounded-md px-3 py-2 bg-surface text-fg focus:outline-2 focus:outline-offset-0 focus:outline-ring transition-colors resize-y aria-invalid:border-danger aria-invalid:focus:outline-danger"
+            class="input-base resize-y"
             [aria-invalid]="contactForm.message().touched() && contactForm.message().invalid()"
             rows="5" aria-describedby="message-errors" ></textarea>
             <app-field-errors [field]="contactForm.message" errorsId="message-errors" />
@@ -53,7 +53,7 @@
         @if (contactForm().errors().length > 0) {
             <app-error-message [message]="contactForm().errors()[0].message ?? ''" />
         }
-        <p role="status" class="text-sm text-green-700 mt-2">
+        <p role="status" class="text-sm text-success mt-2">
             @if (submitted()) {
                 Thanks! Your message has been sent.
             }

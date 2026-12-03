@@ -29,6 +29,7 @@
     /* States */
     --color-danger: var(--color-red-600);
     --color-danger-strong: var(--color-red-700);
+    --color-success: var(--color-green-700);
 }
 
 @utility focus-ring {
@@ -45,4 +46,10 @@
 
 @utility button-base {
     @apply rounded-md px-3 py-2 text-sm font-medium border cursor-pointer transition-colors focus-ring;
+}
+
+@utility input-base {
+    @apply block w-full border border-border rounded-md px-3 py-2 bg-surface text-fg
+        focus:outline-2 focus:outline-offset-0 focus:outline-ring transition-colors
+        aria-invalid:border-danger aria-invalid:focus:outline-danger;
 }
