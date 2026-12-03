@@ -35,6 +35,9 @@ export const TURNSTILE_SITE_KEY = isDevMode() ? '1x00000000000000000000AA' : '0x
 @Component({
   selector: 'app-turnstile',
   template: '<div #container></div>',
+  host: {
+    class: 'block w-75 min-h-16.25'
+  }
 })
 export class Turnstile {
   /** Emits the token when the challenge is solved, and '' when it expires or fails. */

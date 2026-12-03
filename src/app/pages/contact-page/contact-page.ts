@@ -25,7 +25,7 @@ export class ContactPage {
 
   private readonly contactData = signal({ ...this.initialValues });
 
-  private readonly turnstile = viewChild(Turnstile);
+  private readonly turnstile = viewChild<Turnstile>('turnstile');
   protected readonly turnstileToken = signal('');
   
   protected readonly submitted = signal(false);

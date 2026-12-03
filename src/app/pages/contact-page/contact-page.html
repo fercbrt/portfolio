@@ -39,7 +39,11 @@
             <input id="website" type="text" tabindex="-1" autocomplete="off"
                 [formField]="contactForm.website" />
         </div>
-        <app-turnstile (tokenChange)="turnstileToken.set($event)" />
+        @defer (on viewport) {
+            <app-turnstile #turnstile (tokenChange)="turnstileToken.set($event)" />
+        } @placeholder {
+            <div class="w-75 h-16.25 bg-surface-muted rounded-md"></div>
+        }
         <button type="submit"
             [disabled]="contactForm().submitting()"
             class="button-base
