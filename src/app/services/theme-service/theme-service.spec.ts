@@ -1,11 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { ThemeService } from './theme-service';
 import { DOCUMENT } from '@angular/core';
+import { ThemeService } from './theme-service';
 
 describe('ThemeService', () => {
   let service: ThemeService;
 
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({});
     service = TestBed.inject(ThemeService);
   });
@@ -24,5 +25,25 @@ describe('ThemeService', () => {
     service.setTheme('system');
     TestBed.tick();
     expect(html.getAttribute('data-theme')).toBeNull();
+  });
+
+  it('should save the chosen theme', () => {
+    service.setTheme('dark');
+    TestBed.tick();
+    expect(localStorage.getItem('theme')).toBe('dark');
+  });
+
+  it('should start with the stored theme', () => {
+    localStorage.setItem('theme', 'dark');
+    TestBed.resetTestingModule();
+    const fresh = TestBed.inject(ThemeService);
+    expect(fresh.theme()).toBe('dark');
+  });
+
+  it('should ignore an invalid stored value', () => {
+    localStorage.setItem('theme', 'azul');
+    TestBed.resetTestingModule();
+    const fresh = TestBed.inject(ThemeService);
+    expect(fresh.theme()).toBe('system');
   });
 });

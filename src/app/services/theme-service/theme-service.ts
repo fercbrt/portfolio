@@ -3,8 +3,10 @@ import { Theme } from '../../models/theme';
 
 @Service()
 export class ThemeService {
+    private readonly storageKey = 'theme';
     private readonly document = inject(DOCUMENT);
-    private readonly _theme = signal<Theme>('system');
+    private readonly _theme = signal<Theme>(this.readStoredTheme());
+
     readonly theme = this._theme.asReadonly();
 
     constructor() {
@@ -27,7 +29,25 @@ export class ThemeService {
             } else {
                 apply();
             }
+            this.saveTheme(theme);
         });
+    }
+
+    private readStoredTheme(): Theme {
+        try {
+            const stored = this.document.defaultView?.localStorage?.getItem(this.storageKey);
+            return stored === 'light' || stored === 'dark' ? stored : 'system';
+        } catch {
+            return 'system';
+        }
+    }
+
+    private saveTheme(theme: Theme): void {
+        try {
+            this.document.defaultView?.localStorage?.setItem(this.storageKey, theme);
+        } catch {
+            // Do nothing
+        }
     }
 
     setTheme(theme: Theme): void {
