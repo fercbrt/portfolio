@@ -8,6 +8,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { ThemeService } from '../../services/theme-service/theme-service';
 
 // Global defined by https://challenges.cloudflare.com/turnstile/v0/api.js (loaded in index.html).
 declare const turnstile:
@@ -19,6 +20,7 @@ declare const turnstile:
           callback: (token: string) => void;
           'expired-callback': () => void;
           'error-callback': () => void;
+          theme?: 'light' | 'dark' | 'auto';
         },
       ): string;
       reset(widgetId: string): void;
@@ -38,6 +40,8 @@ export class Turnstile {
   /** Emits the token when the challenge is solved, and '' when it expires or fails. */
   readonly tokenChange = output<string>();
 
+  private readonly themeService = inject(ThemeService);
+
   private readonly container = viewChild.required<ElementRef<HTMLElement>>('container');
   private widgetId: string | undefined;
 
@@ -45,8 +49,10 @@ export class Turnstile {
     // Runs only in the browser, so the widget never touches the DOM during SSR.
     afterNextRender(() => {
       if (typeof turnstile === 'undefined') return; // script blocked, or unit tests
+      const theme = this.themeService.theme();
       this.widgetId = turnstile.render(this.container().nativeElement, {
         sitekey: TURNSTILE_SITE_KEY,
+        theme: theme === 'system' ? 'auto' : theme,
         callback: (token) => this.tokenChange.emit(token),
         'expired-callback': () => this.tokenChange.emit(''),
         'error-callback': () => this.tokenChange.emit(''),
