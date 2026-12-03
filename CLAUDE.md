@@ -36,3 +36,20 @@ projects) in Angular 22 to strengthen my Angular skills.
 - Phase 5: done; created pages, routing, guards and tests
 - Phase 6: done; created contact page with the new signal form feature by Angular v22
 - Phase 7: done; learned about HttpClient and resource() to fetch data from an external API.
+- Contact form connected to contact-bot (separate repo: github.com/fercbrt/contact-bot,
+  API at https://contact.fercbrt.es): honeypot, Turnstile widget and dev/prod API URL.
+  Done directly by Claude as a one-off exception (commits a4dc902, b039b7f).
+- Phase 9 (partial): deploy done; site live at https://fercbrt.es on Cloudflare Workers
+  static assets (wrangler.jsonc, `npm run deploy`, commit 06dc4ad). Pending: tests and
+  prerendering/SSR (update assets.directory in wrangler.jsonc if the build output changes).
+- Phase 8: in progress.
+  - 8.1 done: shared styles as Tailwind @utility (focus-ring, link, menu-link, button-base) (77b1017).
+  - 8.2 done: semantic color tokens with @theme; all templates migrated (9953244).
+    Token fixes applied by Claude as a one-off exception.
+  - Next: input-base utility, 8.3 light/dark theme, 8.4 @defer, 8.5 accessibility review.
+
+## Decissions
+- Styling: use the semantic color tokens from @theme in src/styles.css
+  (fg, body, muted, subtle, surface, primary, accent, ring, danger…), never palette
+  colors (gray-700, blue-700…) in templates. Repeated class strings become
+  @utility in src/styles.css.
