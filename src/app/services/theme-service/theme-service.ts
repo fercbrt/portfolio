@@ -3,6 +3,7 @@ import { Theme } from '../../models/theme';
 
 @Service()
 export class ThemeService {
+    // Also read by the inline script in index.html: keep them in sync.
     private readonly storageKey = 'theme';
     private readonly document = inject(DOCUMENT);
     private readonly _theme = signal<Theme>(this.readStoredTheme());
