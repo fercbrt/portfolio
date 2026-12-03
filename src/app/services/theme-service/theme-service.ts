@@ -11,10 +11,21 @@ export class ThemeService {
         effect(() => {
             const theme = this._theme();
             const html = this.document.documentElement;
-            if (theme === 'system') {
-                html.removeAttribute('data-theme');
+
+            const apply = () => {
+                if (theme === 'system') {
+                    html.removeAttribute('data-theme');
+                } else {
+                    html.setAttribute('data-theme', theme);
+                }
+            };
+
+            // Cross-fade between themes where the View Transitions API exists;
+            // older browsers, tests (jsdom) and the server just apply it.
+            if ('startViewTransition' in this.document) {
+                this.document.startViewTransition(apply);
             } else {
-                html.setAttribute('data-theme', theme);
+                apply();
             }
         });
     }
