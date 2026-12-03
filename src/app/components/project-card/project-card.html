@@ -1,6 +1,6 @@
 <h3 class="font-bold my-2">
     <a [href]="project().html_url" target="_blank" rel="noopener noreferrer"
-        class="text-blue-700 hover:text-blue-900 focus-visible:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 rounded-sm transition-colors">
+        class="link">
         {{project().name}}
     </a>
 </h3>
@@ -12,7 +12,7 @@
 @if (project().homepage) {
     <p class="text-sm">
         <a [href]="project().homepage" target="_blank" rel="noopener noreferrer"
-            class="text-blue-700 hover:text-blue-900 focus-visible:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 rounded-sm transition-colors">
+            class="link">
             Live demo<span class="sr-only"> of {{project().name}}</span>
         </a>
     </p>

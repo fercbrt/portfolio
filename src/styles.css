@@ -1,3 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@utility focus-ring {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900;
+}
+
+@utility link {
+    @apply text-blue-700 hover:text-blue-900 focus-visible:text-blue-900 rounded-sm transition-colors focus-ring;
+}
+
+@utility menu-link {
+    @apply text-gray-600 hover:text-gray-900 hover:underline underline-offset-4 transition-colors focus-ring rounded-sm;
+}
+
+@utility button-base {
+    @apply rounded-md px-3 py-2 text-sm font-medium border cursor-pointer transition-colors focus-ring;
+}
