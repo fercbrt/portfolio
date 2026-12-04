@@ -31,6 +31,16 @@ projects) in Angular 22 to strengthen my Angular skills.
   by ThemeService and the inline script in index.html.
 - Build: critical CSS inlining is disabled (angular.json) because it dropped the
   theme and sr-only rules.
+- Content model (models/content.ts), shared by experience, projects and education:
+  ContentSection (heading, blocks[]) where ContentBlock is a discriminated union
+  ({type:'paragraph', text} | {type:'images', images[]}); block order = page order.
+  ContentSections renders it with @switch + `@default never(block);` so a new block
+  type fails the build until it gets its @case. Text is plain strings (no innerHTML).
+- Images: ImageAsset (src, alt, width, height, caption?) in public/images/<section>/<id>/
+  as WebP, ~1600 px wide max, rendered with NgOptimizedImage (ngSrc, lazy by default,
+  no priority below the fold). alt is required: describe the image, or "" if decorative.
+- Dates: always render ranges with <app-date-range> (handles "Present" and the
+  screen-reader "to").
 - Page titles: set only the page name in app.routes.ts; AppTitleStrategy.format()
   adds the owner's name. Static meta/OG tags in index.html are shared by every page
   (per-page descriptions with the Meta service are a possible next step).
@@ -46,6 +56,7 @@ projects) in Angular 22 to strengthen my Angular skills.
 7. External data: HttpClient, resource()/httpResource()
 8. Polish: theme, @defer, accessibility 
 9. Quality and deployment: tests, SSR/prerendering, deploy
+10. Content: richer experience, own projects, education ← current phase
 
 ## Progress
 - Phase 0: done; understood the bootstrap chain.
@@ -88,3 +99,8 @@ projects) in Angular 22 to strengthen my Angular skills.
     CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets.
   - Done by Claude as one-off exceptions: most 9.2 specs and all of 9.3/9.4.
   - Result: Lighthouse (mobile) Performance 99 on every page after prerendering.
+- Phase 10 (in progress):
+  - 10.1: content model (ImageAsset, ContentSection); Experience gets optional sections.
+  - 10.2: DateRange component replaces the duplicated date logic.
+  - 10.3: ContentSections component; blocks with interleaved paragraphs and images
+    (discriminated union and exhaustive @switch done by Claude as a one-off exception).

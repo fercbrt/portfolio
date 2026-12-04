@@ -9,14 +9,15 @@
 @if (experience(); as exp) {
     <app-section heading="{{ exp.position }} | {{ exp.company }}">
         <p>
-            {{ exp.startDate | date: 'MMM y' }} – @if (exp.endDate) {
-            {{ exp.endDate | date: 'MMM y' }}
-            } @else {Present}
+            <app-date-range [start]="exp.startDate" [end]="exp.endDate" />
         </p>
         <p class="my-2">
             {{ exp.description }}
         </p>
         <app-tag-list [tags]="exp.technologies" />
+        @if (exp.sections; as sections) {
+            <app-content-sections [sections]="sections" />
+        }
     </app-section>
 } @else if (experienceResource.error()) {
     <app-section heading="Experience unavailable">

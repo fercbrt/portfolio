@@ -4,9 +4,7 @@
     </a>
 </h3>
 <p>
-    {{ experience().startDate | date: 'MMM y' }} – @if (experience().endDate) {
-    {{ experience().endDate | date: 'MMM y' }}
-    } @else {Present}
+    <app-date-range [start]="experience().startDate" [end]="experience().endDate" />
 </p>
 <p class="my-2">
     {{ experience().description }}

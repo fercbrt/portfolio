@@ -1,3 +1,5 @@
+import { ContentSection } from './content';
+
 export interface Experience {
     id: number;
     company: string;
@@ -6,4 +8,5 @@ export interface Experience {
     startDate: string;
     endDate?: string | null;
     technologies: string[];
+    sections?: ContentSection[];
 }

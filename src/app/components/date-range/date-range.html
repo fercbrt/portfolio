@@ -1,0 +1,7 @@
+<time [attr.datetime]="start()">{{ start() | date: 'MMM y' }}</time>
+<span aria-hidden="true"> – </span><span class="sr-only"> to </span>
+@if (end(); as end) {
+    <time [attr.datetime]="end">{{ end | date: 'MMM y' }}</time>
+} @else {
+    Present
+}
