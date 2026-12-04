@@ -6,8 +6,12 @@
 	"compatibility_date": "2026-12-02",
 	"assets": {
 		"directory": "./dist/portfolio/browser",
-		// Unknown paths (e.g. /contact) serve index.html so the Angular router can handle them
-		"not_found_handling": "single-page-application"
+		// Every route is prerendered (one HTML file each). Paths without a file get the
+		// prerendered not-found page, 404.html, with a real 404 status.
+		"not_found_handling": "404-page",
+		// Serve experience/index.html at /experience (no trailing slash, no redirect),
+		// keeping the same URLs as the Angular router.
+		"html_handling": "drop-trailing-slash"
 	},
 	"workers_dev": false,
 	"routes": [{ "pattern": "fercbrt.es", "custom_domain": true }]
