@@ -13,8 +13,8 @@ projects) in Angular 22 to strengthen my Angular skills.
 ## Project decisions
 - Angular CLI 22, Tailwind v4, no AI config files. Run CLI commands with `npx ng`.
 - Rendering: every route is prerendered at build time (outputMode "static", no Node
-  server). Routes live in app.routes.server.ts; experience/:id gets its ids from
-  public/data/experiences.json. GitHub data on /projects is frozen at build time; the
+  server). Routes live in app.routes.server.ts; experience/:id and projects/:slug get
+  their params from public/data/experiences.json and projects.json. GitHub data on /projects is frozen at build time; the
   daily CI run redeploys to keep it fresh. @angular/platform-server must match the
   exact @angular/core version.
 - Code runs in Node during the build: never use window/document/localStorage
@@ -39,8 +39,15 @@ projects) in Angular 22 to strengthen my Angular skills.
 - Images: ImageAsset (src, alt, width, height, caption?) in public/images/<section>/<id>/
   as WebP, ~1600 px wide max, rendered with NgOptimizedImage (ngSrc, lazy by default,
   no priority below the fold). alt is required: describe the image, or "" if decorative.
-- Dates: always render ranges with <app-date-range> (handles "Present" and the
-  screen-reader "to").
+- Dates: always render ranges with <app-date-range> (handles "Present", a single date
+  when start = end, and the screen-reader "to"). Lists of dated items are sorted with
+  utils/sort-by-date.ts (ongoing first, then most recent), always on a copy.
+- Naming: "Project" = projects added by hand (public/data/projects.json, slug URLs);
+  "Repository" = GitHub repos (RepositoryService, RepositoryCard). /projects shows both.
+- Data files in public/data are plain JSON edited by hand. Skeleton values are marked
+  TODO; CI refuses to deploy while any TODO remains in public/data.
+- LCP images: only the first project card cover and the detail-page cover use
+  `priority`; every other image stays lazy. Card covers are decorative (alt="").
 - Page titles: set only the page name in app.routes.ts; AppTitleStrategy.format()
   adds the owner's name. Static meta/OG tags in index.html are shared by every page
   (per-page descriptions with the Meta service are a possible next step).
@@ -104,3 +111,12 @@ projects) in Angular 22 to strengthen my Angular skills.
   - 10.2: DateRange component replaces the duplicated date logic.
   - 10.3: ContentSections component; blocks with interleaved paragraphs and images
     (discriminated union and exhaustive @switch done by Claude as a one-off exception).
+  - 10.5: GitHub model renamed to Repository; Project model + projects.json (DatisGO and
+    the JISBD 2025 paper, with images); ProjectService; /projects split into "Projects"
+    (ProjectCard) and "GitHub repositories".
+  - 10.6: /projects/:slug detail page (guard, title resolver, prerendered per slug).
+  - 10.7: /education page (degrees and certifications) and nav link.
+  - 10.8: 96 tests, ~92 % lines.
+  - Done by Claude as one-off exceptions: all of 10.5–10.8.
+  - Pending: real data in education.json (CI blocks deploy until then); experience
+    sections and images; per-page meta descriptions; Lighthouse after deploy.
