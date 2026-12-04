@@ -3,9 +3,9 @@
    (click)="$event.preventDefault(); main.focus()">
     Skip to content
 </a>
-<div class="px-4 mx-auto max-w-4xl">
+<div class="px-4 mx-auto max-w-4xl flex flex-col min-h-dvh">
   <app-header [name]="name" [role]="role" />
-  <main #main id="main" tabindex="-1" class="outline-none">
+  <main #main id="main" tabindex="-1" class="outline-none grow">
     <router-outlet />
   </main>
   <app-footer [ownerName]="name" />  
