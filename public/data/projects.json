@@ -1,0 +1,93 @@
+[
+    {
+        "slug": "datisgo",
+        "name": "DatisGO",
+        "description": "Employee time-tracking platform for companies, designed and built on my own: clock-ins from web, touch kiosk or RFID reader, absence management and audit-ready reports for Spain's mandatory working-time records.",
+        "startDate": "2023-01-01",
+        "endDate": null,
+        "technologies": ["Angular", "Spring Boot", "PostgreSQL", "JWT"],
+        "links": [
+            { "label": "Live site", "url": "https://www.datisgo.com" }
+        ],
+        "cover": {
+            "src": "/images/projects/datisgo/cover.webp",
+            "alt": "DatisGO admin dashboard with counters for active employees, pending leave requests, pending incidents and licences used, and quick-access tiles for each area",
+            "width": 1600,
+            "height": 1000
+        },
+        "sections": [
+            {
+                "heading": "What it is",
+                "blocks": [
+                    { "type": "paragraph", "text": "DatisGO is a web platform that lets companies record their employees' working hours in a simple and reliable way. It covers the whole flow: employees clock in and out, managers review attendance, and HR exports the records required by Spanish law for Labour Inspection audits." },
+                    { "type": "paragraph", "text": "It is built for HR administrators, team managers and employees, and works for teams of any size and companies with several workplaces." }
+                ]
+            },
+            {
+                "heading": "Features",
+                "blocks": [
+                    { "type": "paragraph", "text": "Clock-ins: employees register their entry and exit from the web, from a touch kiosk or with an RFID card reader, so there is no paper and no manual errors." },
+                    { "type": "images", "images": [
+                        {
+                            "src": "/images/projects/datisgo/clock-in.webp",
+                            "alt": "Employee panel showing the status 'Off shift' and a 'Start shift' button, with pending leave requests and incidents below",
+                            "width": 1600,
+                            "height": 1000,
+                            "caption": "Employee view: starting the working day with one click"
+                        }
+                    ] },
+                    { "type": "paragraph", "text": "Absences: holidays, sick leave and other permits are centralised, with a clear request and approval flow." },
+                    { "type": "paragraph", "text": "Reports: working-time records can be exported, ready for HR and for Labour Inspection audits." },
+                    { "type": "paragraph", "text": "Multi-site: several workplaces, schedules and teams are managed from a single admin panel. The interface is available in Spanish, English and Catalan." }
+                ]
+            },
+            {
+                "heading": "Architecture",
+                "blocks": [
+                    { "type": "paragraph", "text": "The client is an Angular application split into services, which talk to the server and process data, and independent modules for each area of the app. New features can be added without affecting the rest." },
+                    { "type": "paragraph", "text": "The server is a Spring Boot REST API with three layers (controllers, services and repositories) on top of PostgreSQL, secured with JSON Web Tokens for authentication and authorisation." }
+                ]
+            }
+        ]
+    },
+    {
+        "slug": "jisbd-2025-scalable-web-architecture",
+        "name": "Software Architecture in Scalable Web Applications",
+        "description": "Peer-reviewed paper (JISBD 2025, Software Architecture and Variability track) proposing a modular client-server architecture for web applications that must evolve and support product variants.",
+        "startDate": "2025-09-09",
+        "endDate": "2025-09-09",
+        "technologies": ["Software Architecture", "Variability", "Software Product Lines"],
+        "links": [
+            { "label": "Paper in the Sistedes digital library", "url": "https://hdl.handle.net/11705/JISBD/2025/112" }
+        ],
+        "cover": {
+            "src": "/images/projects/jisbd-2025-scalable-web-architecture/conference-talk.webp",
+            "alt": "Fernando Calvino presenting the paper at JISBD 2025, next to the projected title slide 'Arquitectura Software en Aplicaciones Web Escalables'",
+            "width": 720,
+            "height": 470,
+            "caption": "Presenting the paper at JISBD 2025, Córdoba"
+        },
+        "sections": [
+            {
+                "heading": "Summary",
+                "blocks": [
+                    { "type": "paragraph", "text": "One of the main challenges of web development is building solutions that scale and adapt to changing requirements. The paper proposes a modular client-server architecture designed for flexibility and scalability, and argues that managing variability is just as important when a product has to serve a family of products." },
+                    { "type": "paragraph", "text": "Through the case study of an enterprise tool for recording working hours, it shows how this approach makes it easier to absorb changes during development while keeping the product robust and able to evolve." }
+                ]
+            },
+            {
+                "heading": "Results",
+                "blocks": [
+                    { "type": "paragraph", "text": "Independent components in Angular and a layered Spring backend let the tool adapt to functional changes, new views and changes to the data model during its life cycle. A RESTful API with clear access points and a flexible PostgreSQL schema prepare it for future extensions such as payroll or bulk data loading." }
+                ]
+            },
+            {
+                "heading": "Publication",
+                "blocks": [
+                    { "type": "paragraph", "text": "Published on 9 September 2025 in the proceedings of the XXIX Jornadas de Ingeniería del Software y Bases de Datos (JISBD 2025, Córdoba), track \"Arquitecturas Software y Variabilidad\", by Sistedes. Original title: \"Arquitectura Software en Aplicaciones Web Escalables\"." },
+                    { "type": "paragraph", "text": "Authors: Fernando Calvino Balonero, Badreddine Abbaoui Toufiq, Francisco Javier Muñoz Ruiz, Fernando Broncano Morgado and María Mar Ávila Vegas (Universidad de Extremadura). Licensed under CC BY-NC-ND 4.0." }
+                ]
+            }
+        ]
+    }
+]
