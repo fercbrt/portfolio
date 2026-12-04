@@ -1,0 +1,50 @@
+# Tests, builds (prerendering every page) and deploys the portfolio to Cloudflare.
+# Runs daily as well, because /projects shows GitHub repos frozen at build time.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: '0 5 * * *' # every day at 05:00 UTC
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+# Never run two deploys at the same time; a newer run waits for the current one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npx ng test --watch=false
+
+      - name: Build and prerender
+        run: npm run build
+
+      # The GitHub API can fail or rate-limit the runner; the page would then be
+      # prerendered with the error message. Stop here instead of deploying that.
+      - name: Check /projects was prerendered with repositories
+        run: grep -q '<app-project-card' dist/portfolio/browser/projects/index.html
+
+      - name: Deploy to Cloudflare
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -11,9 +11,17 @@ projects) in Angular 22 to strengthen my Angular skills.
   (search_documentation, get_best_practices, ai_tutor).
 
 ## Project decisions
-- Angular CLI 22, Tailwind v4, no SSR (prerendering planned for Phase 9),
-  no AI config files. Run CLI commands with `npx ng`.
-- Avoid using window/document/localStorage directly, so SSR is easy later.
+- Angular CLI 22, Tailwind v4, no AI config files. Run CLI commands with `npx ng`.
+- Rendering: every route is prerendered at build time (outputMode "static", no Node
+  server). Routes live in app.routes.server.ts; experience/:id gets its ids from
+  public/data/experiences.json. GitHub data on /projects is frozen at build time; the
+  daily CI run redeploys to keep it fresh. @angular/platform-server must match the
+  exact @angular/core version.
+- Code runs in Node during the build: never use window/document/localStorage
+  directly (use DOCUMENT, afterNextRender, defaultView with try/catch).
+- 404: the build's postbuild script copies 404/index.html to 404.html; Cloudflare serves
+  it with a real 404 status (not_found_handling "404-page", html_handling
+  "drop-trailing-slash" so /experience is served without a redirect).
 - Styling: use the semantic color tokens from @theme in src/styles.css
   (fg, body, muted, subtle, surface, primary, accent, ring, danger, success…), never palette
   colors (gray-700, blue-700…) in templates. Repeated class strings become
@@ -24,8 +32,8 @@ projects) in Angular 22 to strengthen my Angular skills.
 - Build: critical CSS inlining is disabled (angular.json) because it dropped the
   theme and sr-only rules.
 - Page titles: set only the page name in app.routes.ts; AppTitleStrategy.format()
-  adds the owner's name. Static meta/OG tags in index.html repeat the name until
-  prerendering.
+  adds the owner's name. Static meta/OG tags in index.html are shared by every page
+  (per-page descriptions with the Meta service are a possible next step).
 
 ## Roadmap
 0. Setup and workspace structure
@@ -37,7 +45,7 @@ projects) in Angular 22 to strengthen my Angular skills.
 6. Contact form: validation
 7. External data: HttpClient, resource()/httpResource()
 8. Polish: theme, @defer, accessibility 
-9. Quality and deployment: tests, SSR/prerendering, deploy ← current phase
+9. Quality and deployment: tests, SSR/prerendering, deploy
 
 ## Progress
 - Phase 0: done; understood the bootstrap chain.
@@ -51,9 +59,6 @@ projects) in Angular 22 to strengthen my Angular skills.
 - Contact form connected to contact-bot (separate repo: github.com/fercbrt/contact-bot,
   API at https://contact.fercbrt.es): honeypot, Turnstile widget and dev/prod API URL.
   Done directly by Claude as a one-off exception (commits a4dc902, b039b7f).
-- Phase 9 (partial): deploy done; site live at https://fercbrt.es on Cloudflare Workers
-  static assets (wrangler.jsonc, `npm run deploy`, commit 06dc4ad). Pending: tests and
-  prerendering/SSR (update assets.directory in wrangler.jsonc if the build output changes).
 - Phase 8: done. Lighthouse (mobile): Accessibility 100 on all pages, Performance 87–98, SEO 91.
   - 8.1: shared styles as Tailwind @utility (focus-ring, link, menu-link, button-base, input-base).
   - 8.2: semantic color tokens with @theme; all templates migrated off palette colors.
@@ -70,4 +75,15 @@ projects) in Angular 22 to strengthen my Angular skills.
     script fix, Turnstile formatting, SEO tags and AppTitleStrategy.
   - Known, not fixable from code: Best Practices 81 from Cloudflare's injected bot-detection
     script; robots.txt warning from Cloudflare's managed robots.txt (Content-Signal);
-    /projects LCP depends on the GitHub API (candidate for prerendering).
+    /projects LCP depended on the GitHub API (solved by prerendering in Phase 9).
+- Phase 9: done. Site live at https://fercbrt.es on Cloudflare Workers static assets.
+  - 9.1: deploy with wrangler.jsonc and `npm run deploy` (commit 06dc4ad).
+  - 9.2: unit tests with coverage (@vitest/coverage-v8): guard, experience page, field
+    errors, project card, header theme toggle, AppTitleStrategy; contact spec uses
+    DeferBlockBehavior.Manual. 59 tests, ~90 % lines. Always break the code once to
+    see each new test fail.
+  - 9.3: prerendering (SSG) of all 7 routes + 404 page, hydration checked in a browser.
+  - 9.4: GitHub Actions (.github/workflows/ci.yml): tests, build, check that /projects
+    has repos, and deploy on push to master and daily at 05:00 UTC. Needs the
+    CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets.
+  - Done by Claude as one-off exceptions: most 9.2 specs and all of 9.3/9.4.
