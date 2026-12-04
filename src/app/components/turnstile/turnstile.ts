@@ -2,6 +2,7 @@ import {
   afterNextRender,
   Component,
   DestroyRef,
+  DOCUMENT,
   ElementRef,
   inject,
   isDevMode,
@@ -32,6 +33,21 @@ declare const turnstile:
 // Cloudflare's test key, which pairs with the test secret in contact-bot's .dev.vars.
 export const TURNSTILE_SITE_KEY = isDevMode() ? '1x00000000000000000000AA' : '0x4AAAAAAGcYenkoTPRfLz_P';
 
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+let scriptLoaded: Promise<void> | undefined;
+
+function loadTurnstileScript(document: Document): Promise<void> {
+  scriptLoaded ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SRC;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Turnstile script failed to load'));
+    document.head.appendChild(script);
+  });
+  return scriptLoaded;
+}
+
 @Component({
   selector: 'app-turnstile',
   template: '<div #container></div>',
@@ -44,6 +60,7 @@ export class Turnstile {
   readonly tokenChange = output<string>();
 
   private readonly themeService = inject(ThemeService);
+  private readonly document = inject(DOCUMENT);
 
   private readonly container = viewChild.required<ElementRef<HTMLElement>>('container');
   private widgetId: string | undefined;
@@ -51,15 +68,19 @@ export class Turnstile {
   constructor() {
     // Runs only in the browser, so the widget never touches the DOM during SSR.
     afterNextRender(() => {
-      if (typeof turnstile === 'undefined') return; // script blocked, or unit tests
-      const theme = this.themeService.theme();
-      this.widgetId = turnstile.render(this.container().nativeElement, {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: theme === 'system' ? 'auto' : theme,
-        callback: (token) => this.tokenChange.emit(token),
-        'expired-callback': () => this.tokenChange.emit(''),
-        'error-callback': () => this.tokenChange.emit(''),
-      });
+      loadTurnstileScript(this.document)
+        .then(() => {
+          if (typeof turnstile === 'undefined') return; // script blocked, or unit tests
+          const theme = this.themeService.theme();
+          this.widgetId = turnstile.render(this.container().nativeElement, {
+            sitekey: TURNSTILE_SITE_KEY,
+            theme: theme === 'system' ? 'auto' : theme,
+            callback: (token) => this.tokenChange.emit(token),
+            'expired-callback': () => this.tokenChange.emit(''),
+            'error-callback': () => this.tokenChange.emit(''),
+          });
+        })
+        .catch(() => this.tokenChange.emit(''));
     });
 
     inject(DestroyRef).onDestroy(() => {
