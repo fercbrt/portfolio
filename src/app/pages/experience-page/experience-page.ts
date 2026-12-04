@@ -6,6 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { ToggleChip } from '../../directives/toggle-chip';
 import { ErrorMessage } from '../../components/error-message/error-message';
+import { AppTitleStrategy } from '../../app-title-strategy';
 
 @Component({
   imports: [Section, ExperienceCard, ToggleChip, ErrorMessage],
@@ -20,7 +21,8 @@ export class ExperiencePage {
   private readonly title = inject(Title);
   private readonly route = inject(ActivatedRoute);
 
-  private readonly routeTitle = this.route.snapshot.title ?? 'Portfolio';
+  private readonly titleStrategy = inject(AppTitleStrategy);
+  private readonly routeTitle = this.route.snapshot.title;
 
   protected readonly allTechnologies = computed(() => [... new Set (this.experiences().flatMap(experience => experience.technologies))]);
   protected readonly selectedTechnology = signal<string | null>(null);
@@ -41,10 +43,10 @@ export class ExperiencePage {
     effect(() => {
       const selectedTech = this.selectedTechnology();
       if (selectedTech === null){
-        this.title.setTitle(this.routeTitle);
+        this.title.setTitle(this.titleStrategy.format(this.routeTitle));
       }
       else {
-        this.title.setTitle(`${selectedTech} | ${this.routeTitle}`);
+        this.title.setTitle(this.titleStrategy.format(`${selectedTech} | ${this.routeTitle}`));
       }
     });
   }
