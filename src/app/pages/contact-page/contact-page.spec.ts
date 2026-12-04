@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ContactPage } from './contact-page';
 import { ContactService } from '../../services/contact-service/contact-service';
@@ -13,6 +13,10 @@ describe('ContactPage', () => {
     await TestBed.configureTestingModule({
       imports: [ContactPage],
       providers: [{ provide: ContactService, useValue: { send } }],
+      // Keep @defer blocks on their placeholder: the Turnstile widget needs Cloudflare's
+      // script, and `on viewport` needs IntersectionObserver, which jsdom lacks.
+      // The tests set the token signal directly instead.
+      deferBlockBehavior: DeferBlockBehavior.Manual,
     }).compileComponents();
 
     fixture = TestBed.createComponent(ContactPage);
