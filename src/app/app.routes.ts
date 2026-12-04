@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { HomePage } from './pages/home-page/home-page';
 import { experienceExistsGuard } from './guards/experience-exists-guard';
+import { projectExistsGuard } from './guards/project-exists-guard';
+import { projectTitleResolver } from './resolvers/project-title-resolver';
 
 export const routes: Routes = [
     {
@@ -22,6 +24,12 @@ export const routes: Routes = [
         path: 'projects',
         title: 'Projects',
         loadComponent: () => import('./pages/projects-page/projects-page').then(m => m.ProjectsPage),
+    },
+    {
+        path: 'projects/:slug',
+        title: projectTitleResolver,
+        canMatch: [projectExistsGuard],
+        loadComponent: () => import('./pages/project-detail-page/project-detail-page').then(m => m.ProjectDetailPage),
     },
     {
         path: 'contact',

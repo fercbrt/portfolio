@@ -1,0 +1,52 @@
+<div class="text-sm mb-4">
+    <a routerLink="/projects" class="inline-flex items-center gap-1 group link">
+        <app-arrow-left-circle-icon class="motion-safe:group-hover:-translate-x-0.5 motion-safe:transition-transform"/>
+        <span>
+            Back to projects
+        </span>
+    </a>
+</div>
+@if (project(); as p) {
+    <app-section [heading]="p.name">
+        <p class="text-sm text-subtle">
+            <app-date-range [start]="p.startDate" [end]="p.endDate" />
+        </p>
+        <p class="my-2">
+            {{ p.description }}
+        </p>
+        <app-tag-list [tags]="p.technologies" />
+
+        @if (p.links; as links) {
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-4 text-sm">
+                @for (link of links; track link.url) {
+                    <li>
+                        <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+                            class="link inline-flex items-center gap-1">
+                            {{ link.label }}<span class="sr-only"> (opens in new tab)</span>
+                            <app-arrow-top-right-on-square-icon />
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (p.cover; as cover) {
+            <!-- The cover is the largest element above the fold (LCP): load it first. -->
+            <figure class="mt-6">
+                <img [ngSrc]="cover.src" [width]="cover.width" [height]="cover.height" [alt]="cover.alt"
+                     priority class="max-w-full h-auto rounded-md border border-border" />
+                @if (cover.caption) {
+                    <figcaption class="mt-1 text-sm text-subtle">{{ cover.caption }}</figcaption>
+                }
+            </figure>
+        }
+
+        @if (p.sections; as sections) {
+            <app-content-sections [sections]="sections" />
+        }
+    </app-section>
+} @else if (projectResource.error()) {
+    <app-section heading="Project unavailable">
+        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load the project."/>
+    </app-section>
+}

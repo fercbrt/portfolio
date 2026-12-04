@@ -1,5 +1,6 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import experiences from '../../public/data/experiences.json';
+import projects from '../../public/data/projects.json';
 
 /**
  * Every page is prerendered at build time (outputMode "static" in angular.json).
@@ -12,6 +13,12 @@ export const serverRoutes: ServerRoute[] = [
     path: 'experience/:id',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => experiences.map(({ id }) => ({ id: String(id) })),
+  },
+  {
+    // One HTML file per project, from the same JSON the app fetches.
+    path: 'projects/:slug',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => projects.map(({ slug }) => ({ slug })),
   },
   {
     // The catch-all route only gets one file, 404.html, which Cloudflare serves
