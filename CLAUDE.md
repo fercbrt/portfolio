@@ -87,3 +87,4 @@ projects) in Angular 22 to strengthen my Angular skills.
     has repos, and deploy on push to master and daily at 05:00 UTC. Needs the
     CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets.
   - Done by Claude as one-off exceptions: most 9.2 specs and all of 9.3/9.4.
+  - Result: Lighthouse (mobile) Performance 99 on every page after prerendering.
