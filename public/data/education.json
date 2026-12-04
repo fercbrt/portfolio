@@ -1,0 +1,20 @@
+[
+    {
+        "kind": "degree",
+        "title": "TODO: Bachelor's Degree in ...",
+        "institution": "TODO: University",
+        "startDate": "2019-09-01",
+        "endDate": "2024-07-01",
+        "description": "TODO: one sentence about the degree, specialisation or final project.",
+        "skills": ["TODO"]
+    },
+    {
+        "kind": "certification",
+        "title": "TODO: Certification name",
+        "institution": "TODO: Issuer",
+        "startDate": "2025-01-01",
+        "endDate": "2025-01-01",
+        "credentialUrl": "https://example.com/TODO",
+        "skills": ["TODO"]
+    }
+]

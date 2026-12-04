@@ -31,6 +31,10 @@ jobs:
 
       - run: npm ci
 
+      # Skeleton data is marked with TODO: never publish it.
+      - name: Check data has no placeholders
+        run: "! grep -rn 'TODO' public/data"
+
       - name: Unit tests
         run: npx ng test --watch=false
 

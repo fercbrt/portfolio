@@ -37,7 +37,7 @@ describe('Header', () => {
     expect(header.querySelector('h1')?.textContent).toContain('Example name');
     expect(header.textContent).toContain('Example role');
     const links = [...header.querySelectorAll('nav a')].map((a) => a.textContent?.trim());
-    expect(links).toEqual(['Home', 'Experience', 'Projects', 'Contact']);
+    expect(links).toEqual(['Home', 'Experience', 'Education', 'Projects', 'Contact']);
   });
 
   it('should describe the current theme and the next one in the button label', () => {

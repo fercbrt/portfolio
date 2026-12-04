@@ -3,6 +3,7 @@ import { httpResource } from '@angular/common/http';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { filter, firstValueFrom } from 'rxjs';
 import { Project } from '../../models/project';
+import { ongoingFirstThenRecent } from '../../utils/sort-by-date';
 
 @Service()
 export class ProjectService {
@@ -15,8 +16,7 @@ export class ProjectService {
     public readonly projects = computed(() => {
         const projects = this._projectResource.hasValue() ? this._projectResource.value() : [];
         // Copy before sorting: sort() mutates, and the resource value must stay untouched.
-        return [...projects].sort((a, b) =>
-            Number(!b.endDate) - Number(!a.endDate) || b.startDate.localeCompare(a.startDate));
+        return [...projects].sort(ongoingFirstThenRecent);
     });
 
     getProject(slug: string): Project | undefined {

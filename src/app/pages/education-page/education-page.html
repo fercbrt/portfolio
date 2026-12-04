@@ -1,0 +1,34 @@
+@if (educationResource.hasValue()) {
+    <app-section heading="Degrees">
+        <ul>
+            @for (degree of degrees(); track degree.title) {
+                <li class="my-4">
+                    <app-education-card [education]="degree" />
+                </li>
+            } @empty {
+                <li>
+                    There are no degrees yet.
+                </li>
+            }
+        </ul>
+    </app-section>
+    @if (certifications().length) {
+        <app-section heading="Certifications">
+            <ul>
+                @for (certification of certifications(); track certification.title) {
+                    <li class="my-4">
+                        <app-education-card [education]="certification" />
+                    </li>
+                }
+            </ul>
+        </app-section>
+    }
+} @else if (educationResource.isLoading()) {
+    <app-section heading="Education">
+        <p role="status" class="text-subtle text-sm">Loading education...</p>
+    </app-section>
+} @else {
+    <app-section heading="Education">
+        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load education."/>
+    </app-section>
+}

@@ -1,0 +1,25 @@
+<h3 class="font-bold mb-1">
+    {{ education().title }}
+</h3>
+<p class="text-muted">
+    {{ education().institution }}
+</p>
+<p class="text-sm text-subtle">
+    <app-date-range [start]="education().startDate" [end]="education().endDate" />
+</p>
+@if (education().description) {
+    <p class="my-2">
+        {{ education().description }}
+    </p>
+}
+@if (education().credentialUrl; as url) {
+    <p class="text-sm my-2">
+        <a [href]="url" target="_blank" rel="noopener noreferrer" class="link inline-flex items-center gap-1">
+            Show credential<span class="sr-only"> for {{ education().title }} (opens in new tab)</span>
+            <app-arrow-top-right-on-square-icon />
+        </a>
+    </p>
+}
+@if (education().skills; as skills) {
+    <app-tag-list class="mt-2" [tags]="skills" />
+}

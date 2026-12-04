@@ -21,6 +21,11 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/experience-detail-page/experience-detail-page').then(m => m.ExperienceDetailPage),
     },
     {
+        path: 'education',
+        title: 'Education',
+        loadComponent: () => import('./pages/education-page/education-page').then(m => m.EducationPage),
+    },
+    {
         path: 'projects',
         title: 'Projects',
         loadComponent: () => import('./pages/projects-page/projects-page').then(m => m.ProjectsPage),
