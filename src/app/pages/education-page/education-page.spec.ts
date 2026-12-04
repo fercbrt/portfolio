@@ -38,7 +38,7 @@ describe('EducationPage', () => {
     httpTesting.expectOne('/data/education.json').flush([certification, degree]);
     await fixture.whenStable();
 
-    expect(headings()).toEqual(['Degrees', 'Certifications']);
+    expect(headings()).toEqual(['Degrees', 'Certifications and courses']);
     const sections = fixture.nativeElement.querySelectorAll('app-section');
     expect(sections[0].textContent).toContain('Bachelor');
     expect(sections[1].textContent).toContain('Cert');

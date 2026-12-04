@@ -118,5 +118,6 @@ projects) in Angular 22 to strengthen my Angular skills.
   - 10.7: /education page (degrees and certifications) and nav link.
   - 10.8: 96 tests, ~92 % lines.
   - Done by Claude as one-off exceptions: all of 10.5–10.8.
-  - Pending: real data in education.json (CI blocks deploy until then); experience
-    sections and images; per-page meta descriptions; Lighthouse after deploy.
+  - education.json filled from the CV (2 degrees, MongoDB certification, 2 UEx courses).
+  - Pending: experience sections and images; per-page meta descriptions; Lighthouse
+    after deploy.

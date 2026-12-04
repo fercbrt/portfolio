@@ -1,20 +1,41 @@
 [
     {
         "kind": "degree",
-        "title": "TODO: Bachelor's Degree in ...",
-        "institution": "TODO: University",
+        "title": "Master's Degree in Artificial Intelligence",
+        "institution": "Universidad Internacional de Valencia (VIU)",
+        "startDate": "2025-01-01",
+        "endDate": "2025-09-28"
+    },
+    {
+        "kind": "degree",
+        "title": "Bachelor's Degree in Computer Engineering (Software Engineering)",
+        "institution": "Universidad de Extremadura",
         "startDate": "2019-09-01",
-        "endDate": "2024-07-01",
-        "description": "TODO: one sentence about the degree, specialisation or final project.",
-        "skills": ["TODO"]
+        "endDate": "2024-07-01"
     },
     {
         "kind": "certification",
-        "title": "TODO: Certification name",
-        "institution": "TODO: Issuer",
-        "startDate": "2025-01-01",
-        "endDate": "2025-01-01",
-        "credentialUrl": "https://example.com/TODO",
-        "skills": ["TODO"]
+        "title": "MongoDB Associate Developer",
+        "institution": "MongoDB",
+        "startDate": "2024-07-18",
+        "endDate": "2024-07-18",
+        "credentialUrl": "https://www.credly.com/badges/ee573901-b40e-46c6-9601-121c52d5ff74/public_url",
+        "skills": ["MongoDB", "Document Model", "Indexes", "MongoDB Tools"]
+    },
+    {
+        "kind": "certification",
+        "title": "Introduction to Python for Machine Learning",
+        "institution": "Universidad de Extremadura",
+        "startDate": "2024-09-01",
+        "endDate": "2025-06-30",
+        "skills": ["Python", "Machine Learning"]
+    },
+    {
+        "kind": "certification",
+        "title": "Introduction to Machine Learning and Deep Learning",
+        "institution": "Universidad de Extremadura",
+        "startDate": "2024-09-01",
+        "endDate": "2025-06-30",
+        "skills": ["Machine Learning", "Deep Learning"]
     }
 ]
