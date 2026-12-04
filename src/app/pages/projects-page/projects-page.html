@@ -1,4 +1,25 @@
 <app-section heading="Projects">
+    @if (projectResource.hasValue()) {
+        <ul>
+            @for (project of projects(); track project.slug) {
+                <li class="my-6">
+                    <!-- The first cover is the largest thing on screen when the page loads (LCP) -->
+                    <app-project-card [project]="project" [priority]="$first" />
+                </li>
+            } @empty {
+                <li>
+                    There are no projects yet.
+                </li>
+            }
+        </ul>
+    } @else if (projectResource.isLoading()) {
+        <p role="status" class="text-subtle text-sm">Loading projects...</p>
+    } @else {
+        <app-error-message (retry)="reloadProjects()" [retryable]="true" message="Could not load projects."/>
+    }
+</app-section>
+
+<app-section heading="GitHub repositories">
     @if (repositoryResource.hasValue()) {
         <div class="flex flex-wrap gap-2 mb-6" role="group" aria-labelledby="sort-label">
             <span class="self-center text-sm text-subtle" id="sort-label">Sort by:</span>
@@ -16,13 +37,13 @@
                 </li>
             } @empty {
                 <li>
-                    There are no projects yet.
+                    There are no public repositories yet.
                 </li>
             }
         </ul>
     } @else if (repositoryResource.isLoading()) {
-        <p role="status" class="text-subtle text-sm">Loading projects...</p>
+        <p role="status" class="text-subtle text-sm">Loading repositories...</p>
     } @else {
-        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load projects."/>
+        <app-error-message (retry)="reloadRepositories()" [retryable]="true" message="Could not load repositories."/>
     }
 </app-section>

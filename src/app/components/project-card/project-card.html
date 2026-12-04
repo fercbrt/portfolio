@@ -1,0 +1,20 @@
+<div class="grid gap-4 items-start" [class]="project().cover ? 'sm:grid-cols-[12rem_1fr]' : ''">
+    @if (project().cover; as cover) {
+        <!-- Decorative here (alt=""): the card title already names the project, and the
+             detail page shows the same image with its full description. -->
+        <img [ngSrc]="cover.src" [width]="cover.width" [height]="cover.height" alt=""
+             [priority]="priority()" class="w-full h-auto rounded-md border border-border" />
+    }
+    <div>
+        <h3 class="font-bold mb-1">
+            <a [routerLink]="['/projects', project().slug]" class="link">{{ project().name }}</a>
+        </h3>
+        <p class="text-sm text-subtle">
+            <app-date-range [start]="project().startDate" [end]="project().endDate" />
+        </p>
+        <p class="my-2">
+            {{ project().description }}
+        </p>
+        <app-tag-list [tags]="project().technologies" />
+    </div>
+</div>
