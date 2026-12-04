@@ -1,4 +1,4 @@
-export interface Project {
+export interface Repository {
     id: number;
     name: string;
     description: string | null;
@@ -11,4 +11,4 @@ export interface Project {
     fork: boolean;
 }
 
-export type ProjectSort = 'created' | 'updated' | 'pushed' | 'full_name';
+export type RepositorySort = 'created' | 'updated' | 'pushed' | 'full_name';

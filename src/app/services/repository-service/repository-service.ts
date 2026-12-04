@@ -1,13 +1,13 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { ProfileService } from '../profile-service/profile-service';
 import { httpResource } from '@angular/common/http';
-import { Project, ProjectSort } from '../../models/project';
+import { Repository, RepositorySort } from '../../models/repository';
 
 @Service()
-export class ProjectService {
+export class RepositoryService {
     private readonly profileService = inject(ProfileService);
-    private readonly _sort = signal<ProjectSort>('updated');
-    private readonly _projectResource = httpResource<Project[]>(() => ({
+    private readonly _sort = signal<RepositorySort>('updated');
+    private readonly _repositoryResource = httpResource<Repository[]>(() => ({
         url: `https://api.github.com/users/${this.profileService.githubUsername}/repos`,
         params: {
             sort: this._sort(),
@@ -15,20 +15,20 @@ export class ProjectService {
         }
     }));
 
-    public readonly projectResource = this._projectResource.asReadonly();
+    public readonly repositoryResource = this._repositoryResource.asReadonly();
     public readonly sort = this._sort.asReadonly();
 
-    public readonly projects = computed(() =>
-        this._projectResource.hasValue()
-            ? this._projectResource.value().filter(project => !project.fork)
+    public readonly repositories = computed(() =>
+        this._repositoryResource.hasValue()
+            ? this._repositoryResource.value().filter(repository => !repository.fork)
             : []
     );
 
-    setSort(sort: ProjectSort): void {
+    setSort(sort: RepositorySort): void {
         this._sort.set(sort);
     }
 
     reload(): void {
-        this._projectResource.reload();
+        this._repositoryResource.reload();
     }
 }

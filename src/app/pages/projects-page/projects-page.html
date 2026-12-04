@@ -1,5 +1,5 @@
 <app-section heading="Projects">
-    @if (projectResource.hasValue()) {
+    @if (repositoryResource.hasValue()) {
         <div class="flex flex-wrap gap-2 mb-6" role="group" aria-labelledby="sort-label">
             <span class="self-center text-sm text-subtle" id="sort-label">Sort by:</span>
             @for (option of sortOptions; track option.value) {
@@ -10,9 +10,9 @@
             }
         </div>
         <ul>
-            @for (project of projects(); track project.id) {
+            @for (repository of repositories(); track repository.id) {
                 <li class="my-4">
-                    <app-project-card [project]="project" />
+                    <app-repository-card [repository]="repository" />
                 </li>
             } @empty {
                 <li>
@@ -20,7 +20,7 @@
                 </li>
             }
         </ul>
-    } @else if (projectResource.isLoading()) {
+    } @else if (repositoryResource.isLoading()) {
         <p role="status" class="text-subtle text-sm">Loading projects...</p>
     } @else {
         <app-error-message (retry)="reload()" [retryable]="true" message="Could not load projects."/>

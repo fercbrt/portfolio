@@ -1,18 +1,18 @@
 import { Component, input } from '@angular/core';
-import { Project } from '../../models/project';
+import { Repository } from '../../models/repository';
 import { DatePipe } from '@angular/common';
 import { TagList } from '../tag-list/tag-list';
 import { ArrowTopRightOnSquareIcon } from '../arrow-top-right-on-square-icon/arrow-top-right-on-square-icon';
 
 @Component({
   imports: [DatePipe, TagList, ArrowTopRightOnSquareIcon],
-  selector: 'app-project-card',
-  styleUrl: './project-card.css',
-  templateUrl: './project-card.html',
+  selector: 'app-repository-card',
+  styleUrl: './repository-card.css',
+  templateUrl: './repository-card.html',
   host: {
     class: 'block',
   }
 })
-export class ProjectCard {
-  public readonly project = input.required<Project>();
+export class RepositoryCard {
+  public readonly repository = input.required<Repository>();
 }

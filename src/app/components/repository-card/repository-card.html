@@ -1,0 +1,36 @@
+<h3 class="font-bold my-2">
+    <a [href]="repository().html_url" target="_blank" rel="noopener noreferrer"
+        class="link inline-flex items-center gap-1">
+        {{repository().name}}
+        <app-arrow-top-right-on-square-icon />
+        <span class="sr-only"> (opens in new tab)</span>
+    </a>
+</h3>
+@if (repository().description) {
+    <p class="text-sm text-muted">
+        {{repository().description}}
+    </p>
+}
+@if (repository().homepage) {
+    <p class="text-sm">
+        <a [href]="repository().homepage" target="_blank" rel="noopener noreferrer"
+            class="link inline-flex items-center gap-1">
+            Live demo<span class="sr-only"> of {{repository().name}} (opens in new tab)</span>
+            <app-arrow-top-right-on-square-icon />
+        </a>
+    </p>
+}
+<div class="flex flex-wrap gap-x-4 text-xs text-subtle mt-2">
+    @if (repository().language) {
+        <span>Language: {{ repository().language }}</span>
+    }
+    @if (repository().stargazers_count > 0) {
+        <span>
+            <span aria-hidden="true">★</span> {{ repository().stargazers_count }}<span class="sr-only"> {{ repository().stargazers_count === 1 ? 'star' : 'stars' }}</span>
+        </span>
+    }
+    <time [attr.datetime]="repository().updated_at">Updated {{ repository().updated_at | date: 'MMM y' }}</time>
+</div>
+@if (repository().topics.length > 0) {
+    <app-tag-list class="mt-2" [tags]="repository().topics" />
+}

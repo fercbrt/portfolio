@@ -1,35 +1,35 @@
 import { Component, inject } from '@angular/core';
 import { Section } from '../../components/section/section';
-import { ProjectService } from '../../services/project-service/project-service';
-import { ProjectSort } from '../../models/project';
+import { RepositoryService } from '../../services/repository-service/repository-service';
+import { RepositorySort } from '../../models/repository';
 import { ToggleChip } from '../../directives/toggle-chip';
-import { ProjectCard } from '../../components/project-card/project-card';
+import { RepositoryCard } from '../../components/repository-card/repository-card';
 import { ErrorMessage } from '../../components/error-message/error-message';
 
 @Component({
-  imports: [Section, ToggleChip, ProjectCard, ErrorMessage],
+  imports: [Section, ToggleChip, RepositoryCard, ErrorMessage],
   selector: 'app-projects-page',
   templateUrl: './projects-page.html',
 })
 export class ProjectsPage {
-  private readonly projectService = inject(ProjectService);
+  private readonly repositoryService = inject(RepositoryService);
 
-  protected readonly projects = this.projectService.projects;
-  protected readonly projectResource = this.projectService.projectResource;
+  protected readonly repositories = this.repositoryService.repositories;
+  protected readonly repositoryResource = this.repositoryService.repositoryResource;
   
-  protected readonly sort = this.projectService.sort;
-  protected readonly sortOptions: { value: ProjectSort; label: string }[] = [
+  protected readonly sort = this.repositoryService.sort;
+  protected readonly sortOptions: { value: RepositorySort; label: string }[] = [
     { value: 'created', label: 'Newest' },
     { value: 'updated', label: 'Recently updated' },
     { value: 'pushed', label: 'Recently pushed' },
     { value: 'full_name', label: 'Name (A-Z)' },
   ];
 
-  protected setSort(sort: ProjectSort): void {
-    this.projectService.setSort(sort);
+  protected setSort(sort: RepositorySort): void {
+    this.repositoryService.setSort(sort);
   }
 
   protected reload(): void {
-    this.projectService.reload();
+    this.repositoryService.reload();
   }
 }

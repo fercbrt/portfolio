@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ProjectCard } from './project-card';
-import { Project } from '../../models/project';
+import { RepositoryCard } from './repository-card';
+import { Repository } from '../../models/repository';
 
-const minimalProject: Project = {
+const minimalRepository: Repository = {
   id: 1,
   name: 'Project Mock',
   description: null,
@@ -15,8 +15,8 @@ const minimalProject: Project = {
   fork: false,
 };
 
-const fullProject: Project = {
-  ...minimalProject,
+const fullRepository: Repository = {
+  ...minimalRepository,
   description: 'A mock description',
   homepage: 'https://example.com',
   language: 'TypeScript',
@@ -24,25 +24,25 @@ const fullProject: Project = {
   stargazers_count: 3,
 };
 
-describe('ProjectCard', () => {
-  let fixture: ComponentFixture<ProjectCard>;
+describe('RepositoryCard', () => {
+  let fixture: ComponentFixture<RepositoryCard>;
 
-  async function render(project: Project): Promise<HTMLElement> {
+  async function render(repository: Repository): Promise<HTMLElement> {
     await TestBed.configureTestingModule({
-      imports: [ProjectCard],
+      imports: [RepositoryCard],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ProjectCard);
-    fixture.componentRef.setInput('project', project);
+    fixture = TestBed.createComponent(RepositoryCard);
+    fixture.componentRef.setInput('repository', repository);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }
 
   it('should link the name to the repository and announce the new tab', async () => {
-    const card = await render(minimalProject);
+    const card = await render(minimalRepository);
     const link = card.querySelector('h3 a') as HTMLAnchorElement;
 
-    expect(link.href).toBe(minimalProject.html_url);
+    expect(link.href).toBe(minimalRepository.html_url);
     expect(link.target).toBe('_blank');
     expect(link.rel).toContain('noopener');
     expect(link.textContent).toContain('Project Mock');
@@ -50,7 +50,7 @@ describe('ProjectCard', () => {
   });
 
   it('should hide the optional parts when the project has no data for them', async () => {
-    const card = await render(minimalProject);
+    const card = await render(minimalRepository);
 
     expect(card.textContent).not.toContain('Live demo');
     expect(card.textContent).not.toContain('Language:');
@@ -59,7 +59,7 @@ describe('ProjectCard', () => {
   });
 
   it('should show description, demo link, language, stars and topics when present', async () => {
-    const card = await render(fullProject);
+    const card = await render(fullRepository);
 
     expect(card.textContent).toContain('A mock description');
     const demo = [...card.querySelectorAll('a')].find((a) => a.textContent?.includes('Live demo'));
@@ -70,14 +70,14 @@ describe('ProjectCard', () => {
   });
 
   it('should use the singular "star" for exactly one star', async () => {
-    const card = await render({ ...fullProject, stargazers_count: 1 });
+    const card = await render({ ...fullRepository, stargazers_count: 1 });
 
     expect(card.textContent).toContain('1 star');
     expect(card.textContent).not.toContain('1 stars');
   });
 
   it('should show the last update as a machine-readable date', async () => {
-    const card = await render(minimalProject);
+    const card = await render(minimalRepository);
     const time = card.querySelector('time');
 
     expect(time?.getAttribute('datetime')).toBe('2000-01-01');

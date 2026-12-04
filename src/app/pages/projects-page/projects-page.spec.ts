@@ -2,9 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProjectsPage } from './projects-page';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { Project } from '../../models/project';
+import { Repository } from '../../models/repository';
 
-const ownProject: Project = {
+const ownRepository: Repository = {
   id: 1,
   name: 'Project Mock',
   description: null,
@@ -17,7 +17,7 @@ const ownProject: Project = {
   fork: false,
 };
 
-const forkedProject: Project = { ...ownProject, id: 2, name: 'Forked', fork: true };
+const forkedRepository: Repository = { ...ownRepository, id: 2, name: 'Forked', fork: true };
 
 describe('ProjectsPage', () => {
   let component: ProjectsPage;
@@ -38,7 +38,7 @@ describe('ProjectsPage', () => {
 
     httpTesting
       .expectOne((req) => req.url.includes('/repos'))
-      .flush([ownProject, forkedProject]);
+      .flush([ownRepository, forkedRepository]);
 
     await fixture.whenStable();
   });
@@ -49,8 +49,8 @@ describe('ProjectsPage', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should hide forked projects', () => {
-    const cards = fixture.nativeElement.querySelectorAll('app-project-card');
+  it('should hide forked repositories', () => {
+    const cards = fixture.nativeElement.querySelectorAll('app-repository-card');
     expect(cards.length).toBe(1);
   });
 });
