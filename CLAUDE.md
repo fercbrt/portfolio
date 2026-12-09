@@ -14,13 +14,13 @@ projects) in Angular 22 to strengthen my Angular skills.
 - Angular CLI 22, Tailwind v4, no AI config files. Run CLI commands with `npx ng`.
 - Rendering: every route is prerendered at build time (outputMode "static", no Node
   server). Routes live in app.routes.server.ts; experience/:id and projects/:slug get
-  their params from public/data/experiences.json and projects.json. GitHub data on /projects is frozen at build time; the
+  their params from public/data/en/experiences.json and projects.json. GitHub data on /projects is frozen at build time; the
   daily CI run redeploys to keep it fresh. @angular/platform-server must match the
   exact @angular/core version.
 - Code runs in Node during the build: never use window/document/localStorage
   directly (use DOCUMENT, afterNextRender, defaultView with try/catch).
-- 404: the build's postbuild script copies 404/index.html to 404.html; Cloudflare serves
-  it with a real 404 status (not_found_handling "404-page", html_handling
+- 404: the build's postbuild script copies 404/index.html to 404.html (root and es/); Cloudflare
+  serves the nearest one with a real 404 status (not_found_handling "404-page", html_handling
   "drop-trailing-slash" so /experience is served without a redirect).
 - Styling: use the semantic color tokens from @theme in src/styles.css
   (fg, body, muted, subtle, surface, primary, accent, ring, danger, success…), never palette
@@ -44,7 +44,19 @@ projects) in Angular 22 to strengthen my Angular skills.
   utils/sort-by-date.ts (ongoing first, then most recent), always on a copy.
 - Naming: "Project" = projects added by hand (public/data/projects.json, slug URLs);
   "Repository" = GitHub repos (RepositoryService, RepositoryCard). /projects shows both.
-- Data files in public/data are plain JSON edited by hand. Skeleton values are marked
+- i18n: compile-time @angular/localize. English is the source locale, served from the root
+  (subPath ""); Spanish is a second build under /es/ (`npm run build` makes both, 20 pages).
+  Template texts use i18n / i18n-<attr> and code uses $localize, always with a custom ID
+  (@@area.name). After changing texts: `npx ng extract-i18n --output-path src/locale`, then
+  add the <target> to src/locale/messages.es.xlf (i18nMissingTranslation is "error", so a
+  missing unit fails the build). Develop in Spanish with `npm run start:es` (served at /).
+  @angular/localize must match the exact @angular/core version (install as pkg@x.y.z).
+- Languages: LanguageService (LOCALE_ID → 'en' | 'es', dataUrl(), pathIn()); the header links
+  to the same page in the other language with a plain href (other build, full reload).
+  HeadService sets description/OG per language and canonical + hreflang links per page.
+- Data files in public/data/<lang>/ (en and es) are plain JSON edited by hand, the same
+  content translated: ids, slugs, dates, links and images must match (data.spec.ts checks
+  it). Services fetch them with a base-relative URL (data/es/…), required by the es prerender. Skeleton values are marked
   TODO; CI refuses to deploy while any TODO remains in public/data.
 - LCP images: only the first project card cover and the detail-page cover use
   `priority`; every other image stays lazy. Card covers are decorative (alt="").
@@ -63,7 +75,8 @@ projects) in Angular 22 to strengthen my Angular skills.
 7. External data: HttpClient, resource()/httpResource()
 8. Polish: theme, @defer, accessibility 
 9. Quality and deployment: tests, SSR/prerendering, deploy
-10. Content: richer experience, own projects, education ← current phase
+10. Content: richer experience, own projects, education
+11. Internationalization: English and Spanish ← current phase
 
 ## Progress
 - Phase 0: done; understood the bootstrap chain.
@@ -121,3 +134,14 @@ projects) in Angular 22 to strengthen my Angular skills.
   - education.json filled from the CV (2 degrees, MongoDB certification, 2 UEx courses).
   - Pending: experience sections and images; per-page meta descriptions; Lighthouse
     after deploy.
+- Phase 11: done by Claude as a one-off exception (whole phase, on request).
+  - 11.1: @angular/localize@22.2.5, i18n block in angular.json (en root, es /es/), "es" build
+    and serve configurations, localize in production.
+  - 11.2–11.4: all templates marked with custom IDs; $localize for route titles, role,
+    contact errors, sort labels, theme label; ICU plural for repository stars. 79 messages.
+  - 11.5: public/data/en and public/data/es; data.spec.ts keeps both in sync.
+  - 11.6: language link in the header, hreflang/canonical/OG per page, Turnstile in the
+    page language.
+  - 11.7: postbuild 404 per language, CI checks /es/projects too; checked with wrangler dev.
+  - 107 tests (each new one seen failing once).
+  - To review: Spanish wording of the data files and messages.es.xlf.
