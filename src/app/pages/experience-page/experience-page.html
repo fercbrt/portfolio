@@ -1,8 +1,8 @@
-<app-section heading="Experience">
+<app-section heading="Experience" i18n-heading="@@experience.heading">
     @if (experienceResource.hasValue()) {
         <div class="flex flex-wrap gap-2 mb-6">
             <button appToggleChip   type="button" (click)="selectedTechnology.set(null)"
-                [pressed]="selectedTechnology() === null">
+                [pressed]="selectedTechnology() === null" i18n="Filter chip that shows every technology@@experience.filterAll">
                 All
             </button>
             @for (item of allTechnologies(); track item) {
@@ -18,14 +18,14 @@
                     <app-experience-card [experience]="item" />
                 </li>
             } @empty {
-                <li>
+                <li i18n="@@experience.empty">
                     There is no experience.
                 </li>
             }
         </ul>
     } @else if (experienceResource.isLoading()) {
-        <p role="status" class="text-subtle text-sm">Loading experience...</p>
+        <p role="status" class="text-subtle text-sm" i18n="@@experience.loading">Loading experience...</p>
     } @else {
-        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load experience."/>
+        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load experience." i18n-message="@@experience.loadError"/>
     }
 </app-section>

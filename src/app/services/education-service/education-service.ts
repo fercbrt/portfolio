@@ -1,11 +1,13 @@
-import { computed, Service } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { Education } from '../../models/education';
 import { ongoingFirstThenRecent } from '../../utils/sort-by-date';
+import { LanguageService } from '../language-service/language-service';
 
 @Service()
 export class EducationService {
-    private readonly _educationResource = httpResource<Education[]>(() => ({ url: '/data/education.json' }));
+    private readonly language = inject(LanguageService);
+    private readonly _educationResource = httpResource<Education[]>(() => ({ url: this.language.dataUrl('education.json') }));
 
     public readonly educationResource = this._educationResource.asReadonly();
 

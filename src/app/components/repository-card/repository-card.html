@@ -3,7 +3,7 @@
         class="link inline-flex items-center gap-1">
         {{repository().name}}
         <app-arrow-top-right-on-square-icon />
-        <span class="sr-only"> (opens in new tab)</span>
+        <span class="sr-only" i18n="@@link.opensInNewTab"> (opens in new tab)</span>
     </a>
 </h3>
 @if (repository().description) {
@@ -15,21 +15,21 @@
     <p class="text-sm">
         <a [href]="repository().homepage" target="_blank" rel="noopener noreferrer"
             class="link inline-flex items-center gap-1">
-            Live demo<span class="sr-only"> of {{repository().name}} (opens in new tab)</span>
+            <span i18n="@@repositoryCard.liveDemo">Live demo<span class="sr-only"> of {{ repository().name //i18n(ph="name") }} (opens in new tab)</span></span>
             <app-arrow-top-right-on-square-icon />
         </a>
     </p>
 }
 <div class="flex flex-wrap gap-x-4 text-xs text-subtle mt-2">
     @if (repository().language) {
-        <span>Language: {{ repository().language }}</span>
+        <span i18n="Main programming language of a repository@@repositoryCard.language">Language: {{ repository().language //i18n(ph="language") }}</span>
     }
     @if (repository().stargazers_count > 0) {
         <span>
-            <span aria-hidden="true">★</span> {{ repository().stargazers_count }}<span class="sr-only"> {{ repository().stargazers_count === 1 ? 'star' : 'stars' }}</span>
+            <span aria-hidden="true">★</span> {{ repository().stargazers_count }}<span class="sr-only" i18n="GitHub stars of a repository@@repositoryCard.stars"> {repository().stargazers_count, plural, =1 {star} other {stars}}</span>
         </span>
     }
-    <time [attr.datetime]="repository().updated_at">Updated {{ repository().updated_at | date: 'MMM y' }}</time>
+    <time [attr.datetime]="repository().updated_at" i18n="Month of the last change of a repository@@repositoryCard.updated">Updated {{ repository().updated_at | date: 'MMM y' //i18n(ph="date") }}</time>
 </div>
 @if (repository().topics.length > 0) {
     <app-tag-list class="mt-2" [tags]="repository().topics" />

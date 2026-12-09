@@ -25,10 +25,10 @@ export class ProjectsPage {
 
   protected readonly sort = this.repositoryService.sort;
   protected readonly sortOptions: { value: RepositorySort; label: string }[] = [
-    { value: 'created', label: 'Newest' },
-    { value: 'updated', label: 'Recently updated' },
-    { value: 'pushed', label: 'Recently pushed' },
-    { value: 'full_name', label: 'Name (A-Z)' },
+    { value: 'created', label: $localize`:Repository sort option@@repositories.sort.created:Newest` },
+    { value: 'updated', label: $localize`:Repository sort option@@repositories.sort.updated:Recently updated` },
+    { value: 'pushed', label: $localize`:Repository sort option@@repositories.sort.pushed:Recently pushed` },
+    { value: 'full_name', label: $localize`:Repository sort option@@repositories.sort.name:Name (A-Z)` },
   ];
 
   protected setSort(sort: RepositorySort): void {

@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "company": "Universidad de Extremadura (UEx)",
+        "position": "Investigador",
+        "startDate": "2024-11-11",
+        "endDate": "2026-02-28",
+        "description": "Investigador de la cátedra INCIBE-UEx-EPCC como miembro del Grupo de Ingeniería de Medios (GIM) de la Escuela Politécnica de Cáceres. Desarrollé una aplicación web para el registro de jornada laboral.",
+        "technologies": [
+            "Angular",
+            "Spring",
+            "Docker",
+            "OWASP"
+        ]
+    },
+    {
+        "id": 2,
+        "company": "Grupo Data",
+        "position": "Ingeniero de software",
+        "startDate": "2026-03-03",
+        "description": "Ingeniero de software a cargo de proyectos de desarrollo y gestión de sistemas ERP basados en Odoo y de una aplicación web para el registro de jornada laboral (DatisGo).",
+        "technologies": [
+            "Angular",
+            "Spring",
+            "Docker",
+            "Odoo"
+        ]
+    }
+]

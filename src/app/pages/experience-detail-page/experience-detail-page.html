@@ -1,9 +1,7 @@
 <div class="text-sm mb-4">
     <a routerLink="/experience" class="inline-flex items-center gap-1 group link">
         <app-arrow-left-circle-icon class="motion-safe:group-hover:-translate-x-0.5 motion-safe:transition-transform"/>
-        <span>
-            Back to experience
-        </span>
+        <span i18n="@@experienceDetail.back">Back to experience</span>
     </a>
 </div>
 @if (experience(); as exp) {
@@ -20,7 +18,7 @@
         }
     </app-section>
 } @else if (experienceResource.error()) {
-    <app-section heading="Experience unavailable">
-        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load experience."/>
+    <app-section heading="Experience unavailable" i18n-heading="@@experienceDetail.unavailable">
+        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load experience." i18n-message="@@experience.loadError"/>
     </app-section>
 }

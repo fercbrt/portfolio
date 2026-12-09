@@ -35,7 +35,7 @@ describe('EducationService', () => {
       item('certification', 'New cert', '2025-03-01', '2025-03-01'),
       item('degree', 'Master', '2025-09-01', null),
     ];
-    httpTesting.expectOne('/data/education.json').flush(data);
+    httpTesting.expectOne('data/en/education.json').flush(data);
     // The resource stores the response asynchronously: wait until the app is stable
     await TestBed.inject(ApplicationRef).whenStable();
 
@@ -48,7 +48,7 @@ describe('EducationService', () => {
   it('should be empty while loading or after an error', () => {
     expect(service.degrees()).toEqual([]);
 
-    httpTesting.expectOne('/data/education.json').error(new ProgressEvent('error'));
+    httpTesting.expectOne('data/en/education.json').error(new ProgressEvent('error'));
     TestBed.tick();
 
     expect(service.certifications()).toEqual([]);

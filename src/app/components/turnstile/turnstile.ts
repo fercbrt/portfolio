@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ThemeService } from '../../services/theme-service/theme-service';
+import { LanguageService } from '../../services/language-service/language-service';
 
 // Global defined by https://challenges.cloudflare.com/turnstile/v0/api.js (loaded in index.html).
 declare const turnstile:
@@ -22,6 +23,7 @@ declare const turnstile:
           'expired-callback': () => void;
           'error-callback': () => void;
           theme?: 'light' | 'dark' | 'auto';
+          language?: string;
         },
       ): string;
       reset(widgetId: string): void;
@@ -60,6 +62,7 @@ export class Turnstile {
   readonly tokenChange = output<string>();
 
   private readonly themeService = inject(ThemeService);
+  private readonly language = inject(LanguageService).language;
   private readonly document = inject(DOCUMENT);
 
   private readonly container = viewChild.required<ElementRef<HTMLElement>>('container');
@@ -75,6 +78,8 @@ export class Turnstile {
           this.widgetId = turnstile.render(this.container().nativeElement, {
             sitekey: TURNSTILE_SITE_KEY,
             theme: theme === 'system' ? 'auto' : theme,
+            // Same language as the page, not the browser's.
+            language: this.language,
             callback: (token) => this.tokenChange.emit(token),
             'expired-callback': () => this.tokenChange.emit(''),
             'error-callback': () => this.tokenChange.emit(''),

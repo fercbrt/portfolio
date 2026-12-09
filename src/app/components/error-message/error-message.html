@@ -3,6 +3,6 @@
     <button type="button" (click)="retry.emit()"
         class="button-base
             bg-surface border-border hover:bg-surface-muted mt-2">
-        Try again
+        <ng-container i18n="@@errorMessage.retry">Try again</ng-container>
     </button>
 }

@@ -7,5 +7,5 @@ export const projectTitleResolver: ResolveFn<string> = async (route) => {
   // inject() must run before the first await
   const projectService = inject(ProjectService);
   await projectService.whenLoaded();
-  return projectService.getProject(route.paramMap.get('slug') ?? '')?.name ?? 'Projects';
+  return projectService.getProject(route.paramMap.get('slug') ?? '')?.name ?? $localize`:Page title@@title.projects:Projects`;
 };

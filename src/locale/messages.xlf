@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="app.skipLink" datatype="html">
+        <source> Skip to content
+</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="title.experience" datatype="html">
+        <source>Experience</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <note priority="1" from="description">Page title</note>
+      </trans-unit>
+      <trans-unit id="title.education" datatype="html">
+        <source>Education</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+        <note priority="1" from="description">Page title</note>
+      </trans-unit>
+      <trans-unit id="title.projects" datatype="html">
+        <source>Projects</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/resolvers/project-title-resolver.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <note priority="1" from="description">Page title</note>
+      </trans-unit>
+      <trans-unit id="title.contact" datatype="html">
+        <source>Contact</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <note priority="1" from="description">Page title</note>
+      </trans-unit>
+      <trans-unit id="title.notFound" datatype="html">
+        <source>Page not found</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+        <note priority="1" from="description">Page title</note>
+      </trans-unit>
+      <trans-unit id="dateRange.to" datatype="html">
+        <source> to </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/date-range/date-range.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+        <note priority="1" from="description">Between the start and end dates, read only by screen readers</note>
+      </trans-unit>
+      <trans-unit id="dateRange.present" datatype="html">
+        <source>Present</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/date-range/date-range.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+        <note priority="1" from="description">End of a date range that has not finished yet</note>
+      </trans-unit>
+      <trans-unit id="educationCard.showCredential" datatype="html">
+        <source>Show credential<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;sr-only&quot;&gt;"/> for <x id="TITLE" equiv-text="{{ education().title //i18n(ph=&quot;title&quot;) }}"/> (opens in new tab)<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/education-card/education-card.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorMessage.retry" datatype="html">
+        <source>Try again</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/error-message/error-message.html</context>
+          <context context-type="linenumber">6,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.home" datatype="html">
+        <source>Home</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+        <note priority="1" from="description">Main menu link</note>
+      </trans-unit>
+      <trans-unit id="nav.experience" datatype="html">
+        <source>Experience</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">34,35</context>
+        </context-group>
+        <note priority="1" from="description">Main menu link</note>
+      </trans-unit>
+      <trans-unit id="nav.education" datatype="html">
+        <source>Education</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+        <note priority="1" from="description">Main menu link</note>
+      </trans-unit>
+      <trans-unit id="nav.projects" datatype="html">
+        <source>Projects</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+        <note priority="1" from="description">Main menu link</note>
+      </trans-unit>
+      <trans-unit id="nav.contact" datatype="html">
+        <source>Contact</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.html</context>
+          <context context-type="linenumber">37,40</context>
+        </context-group>
+        <note priority="1" from="description">Main menu link</note>
+      </trans-unit>
+      <trans-unit id="theme.system" datatype="html">
+        <source>system</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <note priority="1" from="description">Theme that follows the operating system</note>
+      </trans-unit>
+      <trans-unit id="theme.light" datatype="html">
+        <source>light</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="theme.dark" datatype="html">
+        <source>dark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="theme.toggleLabel" datatype="html">
+        <source>Theme: <x id="current" equiv-text="current"/>. Switch to <x id="next" equiv-text="next"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <note priority="1" from="description">Label of the theme button</note>
+      </trans-unit>
+      <trans-unit id="link.opensInNewTab" datatype="html">
+        <source> (opens in new tab)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/repository-card/repository-card.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/project-detail-page/project-detail-page.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositoryCard.liveDemo" datatype="html">
+        <source>Live demo<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;sr-only&quot;&gt;"/> of <x id="NAME" equiv-text="{{ repository().name //i18n(ph=&quot;name&quot;) }}"/> (opens in new tab)<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/repository-card/repository-card.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositoryCard.language" datatype="html">
+        <source>Language: <x id="LANGUAGE" equiv-text="{{ repository().language //i18n(ph=&quot;language&quot;) }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/repository-card/repository-card.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+        <note priority="1" from="description">Main programming language of a repository</note>
+      </trans-unit>
+      <trans-unit id="repositoryCard.stars" datatype="html">
+        <source> <x id="ICU" equiv-text="{repository().stargazers_count, plural, =1 {star} other {stars}}" xid="79333101647729652"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/repository-card/repository-card.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+        <note priority="1" from="description">GitHub stars of a repository</note>
+      </trans-unit>
+      <trans-unit id="79333101647729652" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {star} other {stars}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/repository-card/repository-card.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositoryCard.updated" datatype="html">
+        <source>Updated <x id="DATE" equiv-text="{{ repository().updated_at | date: &apos;MMM y&apos; //i18n(ph=&quot;date&quot;) }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/repository-card/repository-card.html</context>
+          <context context-type="linenumber">32,33</context>
+        </context-group>
+        <note priority="1" from="description">Month of the last change of a repository</note>
+      </trans-unit>
+      <trans-unit id="contact.heading" datatype="html">
+        <source>Contact</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.name" datatype="html">
+        <source> Name </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">5,7</context>
+        </context-group>
+        <note priority="1" from="description">Label of the contact form field</note>
+      </trans-unit>
+      <trans-unit id="contact.email" datatype="html">
+        <source> Email </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+        <note priority="1" from="description">Label of the contact form field</note>
+      </trans-unit>
+      <trans-unit id="contact.message" datatype="html">
+        <source> Message </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+        <note priority="1" from="description">Label of the contact form field</note>
+      </trans-unit>
+      <trans-unit id="contact.honeypot" datatype="html">
+        <source>Leave this field empty</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+        <note priority="1" from="description">Honeypot field, hidden from people</note>
+      </trans-unit>
+      <trans-unit id="contact.sending" datatype="html">
+        <source>Sending...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">52,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.submit" datatype="html">
+        <source>Submit</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">54,57</context>
+        </context-group>
+        <note priority="1" from="description">Submit button of the contact form</note>
+      </trans-unit>
+      <trans-unit id="contact.sent" datatype="html">
+        <source>Thanks! Your message has been sent.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.nameRequired" datatype="html">
+        <source>Name is required</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.emailRequired" datatype="html">
+        <source>Email is required</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.emailInvalid" datatype="html">
+        <source>Enter a valid email address</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.messageRequired" datatype="html">
+        <source>Message is required</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.messageMinLength" datatype="html">
+        <source>Message length must be at least 5 characters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.verificationMissing" datatype="html">
+        <source>Please complete the verification below the form.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.verificationFailed" datatype="html">
+        <source>The verification failed. Please try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.invalid" datatype="html">
+        <source>Some fields are invalid. Please review them.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.tooMany" datatype="html">
+        <source>Too many messages. Please try again later.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.forbidden" datatype="html">
+        <source>You can&apos;t send messages right now. Contact me on LinkedIn.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="contact.error.network" datatype="html">
+        <source>Could not send your message. Check your connection and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/contact-page/contact-page.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.degrees" datatype="html">
+        <source>Degrees</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/education-page/education-page.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.noDegrees" datatype="html">
+        <source> There are no degrees yet. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/education-page/education-page.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.certifications" datatype="html">
+        <source>Certifications and courses</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/education-page/education-page.html</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.heading" datatype="html">
+        <source>Education</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/education-page/education-page.html</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/education-page/education-page.html</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.loading" datatype="html">
+        <source>Loading education...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/education-page/education-page.html</context>
+          <context context-type="linenumber">28,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="education.loadError" datatype="html">
+        <source>Could not load education.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/education-page/education-page.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experienceDetail.back" datatype="html">
+        <source>Back to experience</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-detail-page/experience-detail-page.html</context>
+          <context context-type="linenumber">4,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experienceDetail.unavailable" datatype="html">
+        <source>Experience unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-detail-page/experience-detail-page.html</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.loadError" datatype="html">
+        <source>Could not load experience.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-detail-page/experience-detail-page.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-page/experience-page.html</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.heading" datatype="html">
+        <source>Experience</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-page/experience-page.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.filterAll" datatype="html">
+        <source> All </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-page/experience-page.html</context>
+          <context context-type="linenumber">6,8</context>
+        </context-group>
+        <note priority="1" from="description">Filter chip that shows every technology</note>
+      </trans-unit>
+      <trans-unit id="experience.empty" datatype="html">
+        <source> There is no experience. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-page/experience-page.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="experience.loading" datatype="html">
+        <source>Loading experience...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/experience-page/experience-page.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.heading" datatype="html">
+        <source>About Me</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/home-page/home-page.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.about" datatype="html">
+        <source> I am a software engineer with a passion for creating innovative solutions and building user-friendly applications. Or that&apos;s what Copilot said in the VSCode suggestion before I disabled it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/home-page/home-page.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFound.heading" datatype="html">
+        <source>404 - Page not found</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/not-found-page/not-found-page.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notFound.text" datatype="html">
+        <source> The page you are requesting was not found. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/not-found-page/not-found-page.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projectDetail.back" datatype="html">
+        <source>Back to projects</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/project-detail-page/project-detail-page.html</context>
+          <context context-type="linenumber">4,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projectDetail.unavailable" datatype="html">
+        <source>Project unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/project-detail-page/project-detail-page.html</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projectDetail.loadError" datatype="html">
+        <source>Could not load the project.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/project-detail-page/project-detail-page.html</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.heading" datatype="html">
+        <source>Projects</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.empty" datatype="html">
+        <source> There are no projects yet. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.loading" datatype="html">
+        <source>Loading projects...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.loadError" datatype="html">
+        <source>Could not load projects.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositories.heading" datatype="html">
+        <source>GitHub repositories</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositories.sortBy" datatype="html">
+        <source>Sort by:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositories.empty" datatype="html">
+        <source> There are no public repositories yet. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositories.loading" datatype="html">
+        <source>Loading repositories...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositories.loadError" datatype="html">
+        <source>Could not load repositories.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.html</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repositories.sort.created" datatype="html">
+        <source>Newest</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <note priority="1" from="description">Repository sort option</note>
+      </trans-unit>
+      <trans-unit id="repositories.sort.updated" datatype="html">
+        <source>Recently updated</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+        <note priority="1" from="description">Repository sort option</note>
+      </trans-unit>
+      <trans-unit id="repositories.sort.pushed" datatype="html">
+        <source>Recently pushed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <note priority="1" from="description">Repository sort option</note>
+      </trans-unit>
+      <trans-unit id="repositories.sort.name" datatype="html">
+        <source>Name (A-Z)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/projects-page/projects-page.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <note priority="1" from="description">Repository sort option</note>
+      </trans-unit>
+      <trans-unit id="meta.description" datatype="html">
+        <source><x id="name" equiv-text="this.profile.name"/>, <x id="role" equiv-text="this.profile.role"/>. Portfolio with projects in Angular, Spring and Odoo, professional experience and a contact form.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/head-service/head-service.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <note priority="1" from="description">Meta description of every page</note>
+      </trans-unit>
+      <trans-unit id="profile.role" datatype="html">
+        <source>Software Engineer</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/profile-service/profile-service.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <note priority="1" from="description">Job title under the name in the header</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

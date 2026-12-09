@@ -1,9 +1,9 @@
 <time [attr.datetime]="start()">{{ start() | date: 'MMM y' }}</time>
 @if (end() !== start()) {
-    <span aria-hidden="true"> – </span><span class="sr-only"> to </span>
+    <span aria-hidden="true"> – </span><span class="sr-only" i18n="Between the start and end dates, read only by screen readers@@dateRange.to"> to </span>
     @if (end(); as end) {
         <time [attr.datetime]="end">{{ end | date: 'MMM y' }}</time>
     } @else {
-        Present
+        <ng-container i18n="End of a date range that has not finished yet@@dateRange.present">Present</ng-container>
     }
 }

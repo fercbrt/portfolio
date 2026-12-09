@@ -1,19 +1,19 @@
 @if (educationResource.hasValue()) {
-    <app-section heading="Degrees">
+    <app-section heading="Degrees" i18n-heading="@@education.degrees">
         <ul>
             @for (degree of degrees(); track degree.title) {
                 <li class="my-4">
                     <app-education-card [education]="degree" />
                 </li>
             } @empty {
-                <li>
+                <li i18n="@@education.noDegrees">
                     There are no degrees yet.
                 </li>
             }
         </ul>
     </app-section>
     @if (certifications().length) {
-        <app-section heading="Certifications and courses">
+        <app-section heading="Certifications and courses" i18n-heading="@@education.certifications">
             <ul>
                 @for (certification of certifications(); track certification.title) {
                     <li class="my-4">
@@ -24,11 +24,11 @@
         </app-section>
     }
 } @else if (educationResource.isLoading()) {
-    <app-section heading="Education">
-        <p role="status" class="text-subtle text-sm">Loading education...</p>
+    <app-section heading="Education" i18n-heading="@@education.heading">
+        <p role="status" class="text-subtle text-sm" i18n="@@education.loading">Loading education...</p>
     </app-section>
 } @else {
-    <app-section heading="Education">
-        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load education."/>
+    <app-section heading="Education" i18n-heading="@@education.heading">
+        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load education." i18n-message="@@education.loadError"/>
     </app-section>
 }

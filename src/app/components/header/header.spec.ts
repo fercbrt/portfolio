@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DOCUMENT } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Header } from './header';
 
 describe('Header', () => {
@@ -12,7 +12,7 @@ describe('Header', () => {
 
     await TestBed.configureTestingModule({
       imports: [Header],
-      providers: [provideRouter([])],
+      providers: [provideRouter([{ path: '**', children: [] }])],
     }).compileComponents();
     TestBed.inject(DOCUMENT).documentElement.removeAttribute('data-theme');
 
@@ -57,5 +57,16 @@ describe('Header', () => {
     await clickTheme();
     expect(html.hasAttribute('data-theme')).toBe(false);
     expect(themeButton().getAttribute('aria-label')).toBe('Theme: system. Switch to light');
+  });
+
+  it('should link to the same page in Spanish', async () => {
+    const link = () => fixture.nativeElement.querySelector('a[hreflang="es"]') as HTMLAnchorElement;
+    expect(link().textContent?.trim()).toBe('Español');
+    expect(link().getAttribute('lang')).toBe('es');
+
+    await TestBed.inject(Router).navigateByUrl('/projects/datisgo');
+    await fixture.whenStable();
+
+    expect(link().getAttribute('href')).toBe('/es/projects/datisgo');
   });
 });

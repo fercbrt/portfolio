@@ -15,7 +15,7 @@
 @if (education().credentialUrl; as url) {
     <p class="text-sm my-2">
         <a [href]="url" target="_blank" rel="noopener noreferrer" class="link inline-flex items-center gap-1">
-            Show credential<span class="sr-only"> for {{ education().title }} (opens in new tab)</span>
+            <span i18n="@@educationCard.showCredential">Show credential<span class="sr-only"> for {{ education().title //i18n(ph="title") }} (opens in new tab)</span></span>
             <app-arrow-top-right-on-square-icon />
         </a>
     </p>

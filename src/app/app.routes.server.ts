@@ -1,6 +1,6 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import experiences from '../../public/data/experiences.json';
-import projects from '../../public/data/projects.json';
+import experiences from '../../public/data/en/experiences.json';
+import projects from '../../public/data/en/projects.json';
 
 /**
  * Every page is prerendered at build time (outputMode "static" in angular.json).
@@ -8,7 +8,8 @@ import projects from '../../public/data/projects.json';
  */
 export const serverRoutes: ServerRoute[] = [
   {
-    // One HTML file per experience. Read the same JSON the app fetches, so a new
+    // One HTML file per experience (and language). Ids are the same in every
+    // language (checked by data.spec.ts), so the English file is enough. A new
     // experience gets its page on the next build without touching this file.
     path: 'experience/:id',
     renderMode: RenderMode.Prerender,

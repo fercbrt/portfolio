@@ -40,7 +40,7 @@ describe('ProjectDetailPage', () => {
   }
 
   async function load(projects: Project[]): Promise<void> {
-    httpTesting.expectOne('/data/projects.json').flush(projects);
+    httpTesting.expectOne('data/en/projects.json').flush(projects);
     await fixture.whenStable();
   }
 
@@ -82,7 +82,7 @@ describe('ProjectDetailPage', () => {
   });
 
   it('should show the error and retry when loading fails', async () => {
-    httpTesting.expectOne('/data/projects.json').error(new ProgressEvent('error'));
+    httpTesting.expectOne('data/en/projects.json').error(new ProgressEvent('error'));
     await fixture.whenStable();
 
     expect(host().textContent).toContain('Could not load the project.');

@@ -1,9 +1,7 @@
 <div class="text-sm mb-4">
     <a routerLink="/projects" class="inline-flex items-center gap-1 group link">
         <app-arrow-left-circle-icon class="motion-safe:group-hover:-translate-x-0.5 motion-safe:transition-transform"/>
-        <span>
-            Back to projects
-        </span>
+        <span i18n="@@projectDetail.back">Back to projects</span>
     </a>
 </div>
 @if (project(); as p) {
@@ -22,7 +20,7 @@
                     <li>
                         <a [href]="link.url" target="_blank" rel="noopener noreferrer"
                             class="link inline-flex items-center gap-1">
-                            {{ link.label }}<span class="sr-only"> (opens in new tab)</span>
+                            {{ link.label }}<span class="sr-only" i18n="@@link.opensInNewTab"> (opens in new tab)</span>
                             <app-arrow-top-right-on-square-icon />
                         </a>
                     </li>
@@ -46,7 +44,7 @@
         }
     </app-section>
 } @else if (projectResource.error()) {
-    <app-section heading="Project unavailable">
-        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load the project."/>
+    <app-section heading="Project unavailable" i18n-heading="@@projectDetail.unavailable">
+        <app-error-message (retry)="reload()" [retryable]="true" message="Could not load the project." i18n-message="@@projectDetail.loadError"/>
     </app-section>
 }

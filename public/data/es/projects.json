@@ -1,0 +1,93 @@
+[
+    {
+        "slug": "datisgo",
+        "name": "DatisGO",
+        "description": "Plataforma de control horario para empresas: fichajes desde la web, un quiosco táctil o un lector RFID, gestión de ausencias e informes listos para auditoría del registro de jornada obligatorio en España.",
+        "startDate": "2023-01-01",
+        "endDate": null,
+        "technologies": ["Angular", "Spring Boot", "PostgreSQL", "JWT"],
+        "links": [
+            { "label": "Sitio web", "url": "https://www.datisgo.com" }
+        ],
+        "cover": {
+            "src": "/images/projects/datisgo/cover.webp",
+            "alt": "Panel de administración de DatisGO con contadores de empleados activos, solicitudes de ausencia pendientes, incidencias pendientes y licencias usadas, y accesos rápidos a cada área",
+            "width": 1600,
+            "height": 1000
+        },
+        "sections": [
+            {
+                "heading": "Qué es",
+                "blocks": [
+                    { "type": "paragraph", "text": "DatisGO es una plataforma web que permite a las empresas registrar la jornada de sus empleados de forma sencilla y fiable. Cubre todo el flujo: los empleados fichan la entrada y la salida, los responsables revisan la asistencia y RR. HH. exporta los registros que exige la ley española para las inspecciones de trabajo." },
+                    { "type": "paragraph", "text": "Está pensada para administradores de RR. HH., responsables de equipo y empleados, y sirve para equipos de cualquier tamaño y empresas con varios centros de trabajo." }
+                ]
+            },
+            {
+                "heading": "Funcionalidades",
+                "blocks": [
+                    { "type": "paragraph", "text": "Fichajes: los empleados registran la entrada y la salida desde la web, desde un quiosco táctil o con un lector de tarjetas RFID, sin papel y sin errores manuales." },
+                    { "type": "images", "images": [
+                        {
+                            "src": "/images/projects/datisgo/clock-in.webp",
+                            "alt": "Panel del empleado con el estado 'Off shift' y un botón 'Start shift', y debajo las solicitudes de ausencia y las incidencias pendientes",
+                            "width": 1600,
+                            "height": 1000,
+                            "caption": "Vista del empleado: empezar la jornada con un clic"
+                        }
+                    ] },
+                    { "type": "paragraph", "text": "Ausencias: vacaciones, bajas y otros permisos se centralizan con un flujo claro de solicitud y aprobación." },
+                    { "type": "paragraph", "text": "Informes: los registros de jornada se pueden exportar, listos para RR. HH. y para las inspecciones de trabajo." },
+                    { "type": "paragraph", "text": "Varios centros: varios centros de trabajo, horarios y equipos se gestionan desde un único panel de administración. La interfaz está disponible en español, inglés y catalán." }
+                ]
+            },
+            {
+                "heading": "Arquitectura",
+                "blocks": [
+                    { "type": "paragraph", "text": "El cliente es una aplicación Angular dividida en servicios, que hablan con el servidor y procesan los datos, y módulos independientes para cada área de la aplicación. Se pueden añadir funcionalidades nuevas sin afectar al resto." },
+                    { "type": "paragraph", "text": "El servidor es una API REST en Spring Boot con tres capas (controladores, servicios y repositorios) sobre PostgreSQL, protegida con JSON Web Tokens para la autenticación y la autorización." }
+                ]
+            }
+        ]
+    },
+    {
+        "slug": "jisbd-2025-scalable-web-architecture",
+        "name": "Arquitectura Software en Aplicaciones Web Escalables",
+        "description": "Artículo revisado por pares (JISBD 2025, track de Arquitecturas Software y Variabilidad) que propone una arquitectura cliente-servidor modular para aplicaciones web que deben evolucionar y admitir variantes de producto.",
+        "startDate": "2025-09-09",
+        "endDate": "2025-09-09",
+        "technologies": ["Arquitectura software", "Variabilidad", "Líneas de producto software"],
+        "links": [
+            { "label": "Artículo en la biblioteca digital de Sistedes", "url": "https://hdl.handle.net/11705/JISBD/2025/112" }
+        ],
+        "cover": {
+            "src": "/images/projects/jisbd-2025-scalable-web-architecture/conference-talk.webp",
+            "alt": "Fernando Calvino presentando el artículo en las JISBD 2025, junto a la diapositiva proyectada con el título 'Arquitectura Software en Aplicaciones Web Escalables'",
+            "width": 720,
+            "height": 470,
+            "caption": "Presentando el artículo en las JISBD 2025, Córdoba"
+        },
+        "sections": [
+            {
+                "heading": "Resumen",
+                "blocks": [
+                    { "type": "paragraph", "text": "Uno de los principales retos del desarrollo web es construir soluciones que escalen y se adapten a requisitos cambiantes. El artículo propone una arquitectura cliente-servidor modular, diseñada para ser flexible y escalable, y defiende que gestionar la variabilidad es igual de importante cuando un producto tiene que dar servicio a una familia de productos." },
+                    { "type": "paragraph", "text": "A través del caso de estudio de una herramienta empresarial de registro de jornada, muestra cómo este enfoque facilita absorber cambios durante el desarrollo manteniendo el producto robusto y capaz de evolucionar." }
+                ]
+            },
+            {
+                "heading": "Resultados",
+                "blocks": [
+                    { "type": "paragraph", "text": "Los componentes independientes en Angular y un backend en Spring por capas permiten que la herramienta se adapte a cambios funcionales, nuevas vistas y cambios en el modelo de datos durante su ciclo de vida. Una API RESTful con puntos de acceso claros y un esquema flexible en PostgreSQL la preparan para futuras ampliaciones, como nóminas o cargas masivas de datos." }
+                ]
+            },
+            {
+                "heading": "Publicación",
+                "blocks": [
+                    { "type": "paragraph", "text": "Publicado el 9 de septiembre de 2025 en las actas de las XXIX Jornadas de Ingeniería del Software y Bases de Datos (JISBD 2025, Córdoba), track \"Arquitecturas Software y Variabilidad\", por Sistedes." },
+                    { "type": "paragraph", "text": "Autores: Fernando Calvino Balonero, Badreddine Abbaoui Toufiq, Francisco Javier Muñoz Ruiz, Fernando Broncano Morgado y María Mar Ávila Vegas (Universidad de Extremadura). Con licencia CC BY-NC-ND 4.0." }
+                ]
+            }
+        ]
+    }
+]

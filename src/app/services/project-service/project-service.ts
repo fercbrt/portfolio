@@ -1,13 +1,15 @@
-import { computed, ResourceStatus, Service } from '@angular/core';
+import { computed, inject, ResourceStatus, Service } from '@angular/core';
 import { httpResource } from '@angular/common/http';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { filter, firstValueFrom } from 'rxjs';
 import { Project } from '../../models/project';
 import { ongoingFirstThenRecent } from '../../utils/sort-by-date';
+import { LanguageService } from '../language-service/language-service';
 
 @Service()
 export class ProjectService {
-    private readonly _projectResource = httpResource<Project[]>(() => ({ url: '/data/projects.json' }));
+    private readonly language = inject(LanguageService);
+    private readonly _projectResource = httpResource<Project[]>(() => ({ url: this.language.dataUrl('projects.json') }));
     private readonly _resourceStatus$ = toObservable(this._projectResource.status);
 
     public readonly projectResource = this._projectResource.asReadonly();

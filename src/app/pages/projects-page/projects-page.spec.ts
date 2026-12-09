@@ -31,7 +31,7 @@ const finishedProject: Project = {
 };
 const ongoingProject: Project = { ...finishedProject, slug: 'ongoing', name: 'Ongoing project', endDate: null };
 
-const isProjectsJson = (url: string) => url === '/data/projects.json';
+const isProjectsJson = (url: string) => url === 'data/en/projects.json';
 const isRepos = (url: string) => url.includes('/repos');
 
 describe('ProjectsPage', () => {

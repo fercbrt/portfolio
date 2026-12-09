@@ -1,0 +1,41 @@
+[
+    {
+        "kind": "degree",
+        "title": "Máster en Inteligencia Artificial",
+        "institution": "Universidad Internacional de Valencia (VIU)",
+        "startDate": "2025-01-01",
+        "endDate": "2025-09-28"
+    },
+    {
+        "kind": "degree",
+        "title": "Grado en Ingeniería Informática en Ingeniería del Software",
+        "institution": "Universidad de Extremadura",
+        "startDate": "2019-09-01",
+        "endDate": "2024-07-01"
+    },
+    {
+        "kind": "certification",
+        "title": "MongoDB Associate Developer",
+        "institution": "MongoDB",
+        "startDate": "2024-07-18",
+        "endDate": "2024-07-18",
+        "credentialUrl": "https://www.credly.com/badges/ee573901-b40e-46c6-9601-121c52d5ff74/public_url",
+        "skills": ["MongoDB", "Modelo de documentos", "Índices", "Herramientas de MongoDB"]
+    },
+    {
+        "kind": "certification",
+        "title": "Introducción a Python para Machine Learning",
+        "institution": "Universidad de Extremadura",
+        "startDate": "2024-09-01",
+        "endDate": "2025-06-30",
+        "skills": ["Python", "Machine Learning"]
+    },
+    {
+        "kind": "certification",
+        "title": "Introducción a Machine Learning y Deep Learning",
+        "institution": "Universidad de Extremadura",
+        "startDate": "2024-09-01",
+        "endDate": "2025-06-30",
+        "skills": ["Machine Learning", "Deep Learning"]
+    }
+]

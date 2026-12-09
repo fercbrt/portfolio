@@ -4,8 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:es": "ng serve --configuration=es",
     "build": "ng build",
-    "postbuild": "cp dist/portfolio/browser/404/index.html dist/portfolio/browser/404.html",
+    "postbuild": "for dir in dist/portfolio/browser dist/portfolio/browser/es; do cp $dir/404/index.html $dir/404.html; done",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "deploy": "npm run build && wrangler deploy"
@@ -28,6 +29,7 @@
     "@angular/build": "^22.2.6",
     "@angular/cli": "^22.2.6",
     "@angular/compiler-cli": "^22.2.0",
+    "@angular/localize": "^22.2.5",
     "@tailwindcss/postcss": "^4.1.12",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^30.0.0",

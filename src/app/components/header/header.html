@@ -8,22 +8,32 @@
                 {{ role() }}
             </p>
         </div>
-        <button type="button"
-            class="button-base bg-surface border-border hover:bg-surface-muted shrink-0"
-            [attr.aria-label]="'Theme: ' + theme() + '. Switch to ' + nextTheme()"
-            (click)="toggleTheme()">
-            @switch (theme()) {
-                @case ('system') { <app-computer-desktop-icon /> }
-                @case ('light') { <app-sun-icon /> }
-                @case ('dark') { <app-moon-icon /> }
+        <div class="flex items-center gap-2 shrink-0">
+            @for (option of languageLinks(); track option.code) {
+                <!-- A plain href, not routerLink: every language is a separate build, so
+                     switching loads the other app at the same page. -->
+                <a class="button-base bg-surface border-border hover:bg-surface-muted"
+                    [href]="option.href" [attr.hreflang]="option.code" [attr.lang]="option.code">
+                    {{ option.label }}
+                </a>
             }
-        </button>
+            <button type="button"
+                class="button-base bg-surface border-border hover:bg-surface-muted"
+                [attr.aria-label]="themeLabel()"
+                (click)="toggleTheme()">
+                @switch (theme()) {
+                    @case ('system') { <app-computer-desktop-icon /> }
+                    @case ('light') { <app-sun-icon /> }
+                    @case ('dark') { <app-moon-icon /> }
+                }
+            </button>
+        </div>
     </div>
     <nav class="flex flex-wrap gap-4 mt-4">
-        <a class="menu-link" routerLink="/" routerLinkActive="font-bold" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-        <a class="menu-link" routerLink="/experience" routerLinkActive="font-bold" ariaCurrentWhenActive="page">Experience</a>
-        <a class="menu-link" routerLink="/education" routerLinkActive="font-bold" ariaCurrentWhenActive="page">Education</a>
-        <a class="menu-link" routerLink="/projects" routerLinkActive="font-bold" ariaCurrentWhenActive="page">Projects</a>
-        <a class="menu-link" routerLink="/contact" routerLinkActive="font-bold" ariaCurrentWhenActive="page">Contact</a>
+        <a class="menu-link" routerLink="/" routerLinkActive="font-bold" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" i18n="Main menu link@@nav.home">Home</a>
+        <a class="menu-link" routerLink="/experience" routerLinkActive="font-bold" ariaCurrentWhenActive="page" i18n="Main menu link@@nav.experience">Experience</a>
+        <a class="menu-link" routerLink="/education" routerLinkActive="font-bold" ariaCurrentWhenActive="page" i18n="Main menu link@@nav.education">Education</a>
+        <a class="menu-link" routerLink="/projects" routerLinkActive="font-bold" ariaCurrentWhenActive="page" i18n="Main menu link@@nav.projects">Projects</a>
+        <a class="menu-link" routerLink="/contact" routerLinkActive="font-bold" ariaCurrentWhenActive="page" i18n="Main menu link@@nav.contact">Contact</a>
     </nav>
 </header>

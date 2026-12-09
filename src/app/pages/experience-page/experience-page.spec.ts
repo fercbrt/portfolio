@@ -6,7 +6,7 @@ import { ActivatedRoute, provideRouter } from '@angular/router';
 import { ExperiencePage } from './experience-page';
 import { Experience } from '../../models/experience';
 
-const EXPERIENCES_URL = '/data/experiences.json';
+const EXPERIENCES_URL = 'data/en/experiences.json';
 
 const angularJob: Experience = {
   id: 1,

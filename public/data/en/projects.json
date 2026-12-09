@@ -2,7 +2,7 @@
     {
         "slug": "datisgo",
         "name": "DatisGO",
-        "description": "Employee time-tracking platform for companies, designed and built on my own: clock-ins from web, touch kiosk or RFID reader, absence management and audit-ready reports for Spain's mandatory working-time records.",
+        "description": "Employee time-tracking platform for companies: clock-ins from web, touch kiosk or RFID reader, absence management and audit-ready reports for Spain's mandatory working-time records.",
         "startDate": "2023-01-01",
         "endDate": null,
         "technologies": ["Angular", "Spring Boot", "PostgreSQL", "JWT"],

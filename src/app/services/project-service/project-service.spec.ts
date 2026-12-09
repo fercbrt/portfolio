@@ -29,7 +29,7 @@ describe('ProjectService', () => {
   afterEach(() => httpTesting.verify());
 
   async function load(projects: Project[]): Promise<void> {
-    httpTesting.expectOne('/data/projects.json').flush(projects);
+    httpTesting.expectOne('data/en/projects.json').flush(projects);
     await service.whenLoaded();
   }
 
@@ -66,7 +66,7 @@ describe('ProjectService', () => {
   });
 
   it('should report the error status when loading fails', async () => {
-    httpTesting.expectOne('/data/projects.json').error(new ProgressEvent('error'));
+    httpTesting.expectOne('data/en/projects.json').error(new ProgressEvent('error'));
 
     expect(await service.whenLoaded()).toBe('error');
     expect(service.projects()).toEqual([]);

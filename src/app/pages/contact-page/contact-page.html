@@ -1,7 +1,7 @@
-<app-section heading="Contact">
+<app-section heading="Contact" i18n-heading="@@contact.heading">
     <form [formRoot]="contactForm" class="space-y-5 max-w-xl" >
         <div class="space-y-2">
-            <label for="name" class="block text-sm font-medium text-body">
+            <label for="name" class="block text-sm font-medium text-body" i18n="Label of the contact form field@@contact.name">
                 Name
             </label>
             <input id="name" type="text"
@@ -13,7 +13,7 @@
             <app-field-errors [field]="contactForm.name" errorsId="name-errors" />
         </div>
         <div class="space-y-2">
-            <label for="email" class="block text-sm font-medium text-body">
+            <label for="email" class="block text-sm font-medium text-body" i18n="Label of the contact form field@@contact.email">
                 Email
             </label>
             <input id="email" type="email" 
@@ -25,7 +25,7 @@
             <app-field-errors [field]="contactForm.email" errorsId="email-errors" />
         </div>
         <div class="space-y-2">
-            <label for="message" class="block text-sm font-medium text-body">
+            <label for="message" class="block text-sm font-medium text-body" i18n="Label of the contact form field@@contact.message">
                 Message
             </label>
             <textarea id="message" [formField]="contactForm.message"
@@ -35,7 +35,7 @@
             <app-field-errors [field]="contactForm.message" errorsId="message-errors" />
         </div>
         <div aria-hidden="true" class="absolute -left-[9999px] w-px h-px overflow-hidden">
-            <label for="website">Leave this field empty</label>
+            <label for="website" i18n="Honeypot field, hidden from people@@contact.honeypot">Leave this field empty</label>
             <input id="website" type="text" tabindex="-1" autocomplete="off"
                 [formField]="contactForm.website" />
         </div>
@@ -49,9 +49,9 @@
             class="button-base
                 bg-primary text-on-primary border-primary enabled:hover:bg-surface-muted enabled:hover:text-fg disabled:opacity-50 disabled:cursor-not-allowed">
             @if (contactForm().submitting()) {
-                Sending...
+                <ng-container i18n="@@contact.sending">Sending...</ng-container>
             } @else {
-                Submit
+                <ng-container i18n="Submit button of the contact form@@contact.submit">Submit</ng-container>
             }
         </button>
         @if (contactForm().errors().length > 0) {
@@ -59,7 +59,7 @@
         }
         <p role="status" class="text-sm text-success mt-2">
             @if (submitted()) {
-                Thanks! Your message has been sent.
+                <ng-container i18n="@@contact.sent">Thanks! Your message has been sent.</ng-container>
             }
         </p>
     </form>

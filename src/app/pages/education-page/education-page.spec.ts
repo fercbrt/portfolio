@@ -35,7 +35,7 @@ describe('EducationPage', () => {
   }
 
   it('should show degrees and certifications in separate sections', async () => {
-    httpTesting.expectOne('/data/education.json').flush([certification, degree]);
+    httpTesting.expectOne('data/en/education.json').flush([certification, degree]);
     await fixture.whenStable();
 
     expect(headings()).toEqual(['Degrees', 'Certifications and courses']);
@@ -45,14 +45,14 @@ describe('EducationPage', () => {
   });
 
   it('should hide the certifications section when there are none', async () => {
-    httpTesting.expectOne('/data/education.json').flush([degree]);
+    httpTesting.expectOne('data/en/education.json').flush([degree]);
     await fixture.whenStable();
 
     expect(headings()).toEqual(['Degrees']);
   });
 
   it('should show the error and retry', async () => {
-    httpTesting.expectOne('/data/education.json').error(new ProgressEvent('error'));
+    httpTesting.expectOne('data/en/education.json').error(new ProgressEvent('error'));
     await fixture.whenStable();
 
     expect(fixture.nativeElement.textContent).toContain('Could not load education.');
@@ -62,7 +62,7 @@ describe('EducationPage', () => {
     ) as HTMLButtonElement;
     retry.click();
     TestBed.tick();
-    httpTesting.expectOne('/data/education.json').flush([degree]);
+    httpTesting.expectOne('data/en/education.json').flush([degree]);
     await fixture.whenStable();
 
     expect(headings()).toEqual(['Degrees']);

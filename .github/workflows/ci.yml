@@ -44,7 +44,9 @@ jobs:
       # The GitHub API can fail or rate-limit the runner; the page would then be
       # prerendered with the error message. Stop here instead of deploying that.
       - name: Check /projects was prerendered with repositories
-        run: grep -q '<app-repository-card' dist/portfolio/browser/projects/index.html
+        run: |
+          grep -q '<app-repository-card' dist/portfolio/browser/projects/index.html
+          grep -q '<app-repository-card' dist/portfolio/browser/es/projects/index.html
 
       - name: Deploy to Cloudflare
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
