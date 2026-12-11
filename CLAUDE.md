@@ -145,3 +145,5 @@ projects) in Angular 22 to strengthen my Angular skills.
   - 11.7: postbuild 404 per language, CI checks /es/projects too; checked with wrangler dev.
   - 107 tests (each new one seen failing once).
   - To review: Spanish wording of the data files and messages.es.xlf.
+- AdSense (for teclazo.fercbrt.es, verified on the root domain): google-adsense-account meta in
+  src/index.html and public/ads.txt. Done by Claude as a one-off exception (on request).
